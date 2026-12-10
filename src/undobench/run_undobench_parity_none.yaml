@@ -1,0 +1,20 @@
+# Unwrapped baseline (none): 24 TEST conditions, F1. Run from src/undobench.
+# Set the model, endpoint and seed for both engines as described in README.md.
+schema_version: 2
+jobs_dir: jobs
+n_samples: 1
+timeout_multiplier: 1.0
+n_concurrent_trials: 8
+quiet: false
+environment:
+  type: daytona
+  delete: true
+agents:
+  - import_path: undobench.f1_agent:UndoBenchF1Agent
+    model_name: deepseek-v4.1-flash
+    kwargs:
+      seed: 2001
+      max_output_tokens: 512
+datasets:
+  - path: ../../datasets/undobench
+    task_names: ["*-none-control", "*-none-fault"]

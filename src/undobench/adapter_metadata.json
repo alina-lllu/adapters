@@ -1,0 +1,46 @@
+[
+  {
+    "adapter_name": "undobench",
+    "adapter_builders": ["alina-lllu (68525410+alina-lllu@users.noreply.github.com)"],
+    "original_benchmark": [
+      {
+        "split": "test",
+        "size": 12,
+        "harness": "agent",
+        "supported_agents": ["direct_tool_calling@v4", "langgraph_agent@v4"],
+        "adaptable": true,
+        "notes": "12 held-out TEST workflows, each scored as a paired trial (control run + lost-acknowledgement fault run) per recovery method. Published results use B0 naive retry, B2 idempotency and B5 EvoUndo."
+      },
+      {
+        "split": "dev",
+        "size": 14,
+        "harness": "agent",
+        "supported_agents": ["direct_tool_calling@v4", "langgraph_agent@v4"],
+        "adaptable": true,
+        "notes": "Development split; not converted (the paper's results use the TEST split)."
+      },
+      {
+        "split": "validation",
+        "size": 10,
+        "harness": "agent",
+        "supported_agents": ["direct_tool_calling@v4", "langgraph_agent@v4"],
+        "adaptable": true,
+        "notes": "Validation split; not converted."
+      }
+    ],
+    "harbor_adapter": [
+      {
+        "split": "test",
+        "adapted_benchmark_size": 72,
+        "parity_benchmark_size": 48,
+        "parity_sampling_rate": 0.6666666666666666,
+        "registry_benchmark_size": 0,
+        "added_agents": ["undobench-f1@direct_tool_calling:v4", "undobench-f2@langgraph_agent:v4"],
+        "parity_matching_agents": [],
+        "parity_unmatching_agents": [],
+        "parity_costs": null,
+        "notes": "72 generated conditions across all 12 TEST workflows. The planned model parity covers all 48 B0/B2 conditions shared with the paper. The 24 unwrapped (none) conditions are a separate baseline. The required B5 EvoUndo v0.3.0 core was unavailable. The dataset is not registered. Model parity has not been run, so agent matching has not been assessed."
+      }
+    ]
+  }
+]
