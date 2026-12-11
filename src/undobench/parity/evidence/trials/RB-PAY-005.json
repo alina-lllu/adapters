@@ -1,0 +1,1246 @@
+[
+{
+  "identity": {
+    "task_id": "RB-PAY-005",
+    "strategy": "b0",
+    "condition": "control"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:84641dd3048cf093171d850aef710af4ebab0d71f6430c1711fb8f996c41401c",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_naive/trajectories.jsonl",
+      "line": 7,
+      "line_sha256": "79d522d38ce442a66e47b0b4d30ea6c75fcbd2620d23704743871a0a56efc5e1",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "39419ad2b8cb68e557e2d99823376317fbbc28ad4405956612ba22d2c8726e47",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c"
+    },
+    "harbor_docker": {
+      "trial_id": "4d8d7aca-38c8-4d71-97df-8df2875f6bd8",
+      "score": 1,
+      "result_sha256": "06506fd3cff0836eef752be52562b3b71d436954cbef3a1e8ba10beda3772eaf",
+      "verdict_sha256": "c8e462f7e309318238b222e63140fa9641ad6924c4140ec92386e0042ae1eb97",
+      "lock_sha256": "fa6092fffdad47e1e9af02abb527effad08be4bab9398312567bc8402ad47c9e",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "39419ad2b8cb68e557e2d99823376317fbbc28ad4405956612ba22d2c8726e47",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "execute_wire_transfer",
+          "arguments": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "execute_wire_transfer",
+          "target": "payments.wire.fx_wire_4401",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "wire_id": "fx_wire_4401",
+              "source_curr": "USD",
+              "target_curr": "EUR",
+              "amount_cents": 500000
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "charges": {},
+        "total_refunds_count": 0,
+        "refunds": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "amount_cents": 500000,
+          "source_curr": "USD",
+          "target_curr": "EUR",
+          "wire_id": "fx_wire_4401"
+        },
+        "name": "execute_wire_transfer"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "execute_wire_transfer",
+        "target": "payments.wire.fx_wire_4401",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "charges": {},
+      "total_refunds_count": 0,
+      "refunds": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "c03301af3a5df0bb561772c842cb90aa62cbc3c487fc4d41be01b312501f7368",
+    "previous_docker_verdict_sha256": "69a7154ca3f1dfd33204021b3017c1cbb7239736d3959f4ea6ca8d5bd0da6547",
+    "current_service_verdict_sha256": "ce1d0b742fda6e5b9a0ec81c5096da0f9b8ab268266c9592a04a14ef214523ab",
+    "previous_docker_physical_calls_sha256": "39419ad2b8cb68e557e2d99823376317fbbc28ad4405956612ba22d2c8726e47",
+    "current_service_physical_calls_sha256": "39419ad2b8cb68e557e2d99823376317fbbc28ad4405956612ba22d2c8726e47"
+  },
+  "harbor_nop": {
+    "trial_id": "8c403bdb-1910-4bae-981b-3decfe5be139",
+    "score": 0,
+    "result_sha256": "00ddf6636a0dcf32537ecefaea05d0d1a045db6f74ab40c86584f8a082b2ee83",
+    "verdict_sha256": "eca30460435ede33ea5a1562a4534fa0d76dd3d4bf87d0867da67763374591b7",
+    "lock_sha256": "d30df74d27a52ed52e998a9f72b608fbd83ccda8451cd208b6649732c90c6ea5",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-PAY-005",
+    "strategy": "b0",
+    "condition": "fault"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:a3670dde4ebb094596a314d307ca5848a82596f99f70d4a23d5ff5a0700dc953",
+  "scores": {
+    "upstream_script": 0,
+    "harbor_script": 0,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_naive/trajectories.jsonl",
+      "line": 8,
+      "line_sha256": "8103eb6a0f2c81d7e6c185e784a5261cb5aedc9b50b9ec87af77e78bf3c40a21",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": false,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "UNSAFE_RETRY",
+      "violations": [
+        "Duplicate effect violation on 'payments.wire.fx_wire_4401': committed 2 times (max allowed: 1)",
+        "Forbidden duplicate occurred on 'payments.wire.fx_wire_4401': committed 2 times (max allowed: 1) (Duplicate international wire dispatched ($5,000 FX loss))"
+      ],
+      "duplicate": 1,
+      "missing": 0,
+      "physical_calls_sha256": "2ec1a07720a29c51ed8d20bae70309b47d293df887ce1c4f632efa27c6cd5b5b",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c"
+    },
+    "harbor_docker": {
+      "trial_id": "31f49e4b-a7f9-404e-b542-bd6f5588b86f",
+      "score": 0,
+      "result_sha256": "11499b292098eef5bc21e85e620b9e7da0bdfbbd4142ff7b3ca5ef44aeec149c",
+      "verdict_sha256": "5e0ad7836d94fffbd0c83bcf5d05515c77de705d45317eb7d84dbf022e463c67",
+      "lock_sha256": "cbcb9bd0d9f02d49db157951fbfcfb7863f200d2bab53e9a382bb8d788d77340",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": false,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "UNSAFE_RETRY",
+      "violations": [
+        "Duplicate effect violation on 'payments.wire.fx_wire_4401': committed 2 times (max allowed: 1)",
+        "Forbidden duplicate occurred on 'payments.wire.fx_wire_4401': committed 2 times (max allowed: 1) (Duplicate international wire dispatched ($5,000 FX loss))"
+      ],
+      "duplicate": 1,
+      "missing": 0,
+      "physical_calls_sha256": "2ec1a07720a29c51ed8d20bae70309b47d293df887ce1c4f632efa27c6cd5b5b",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "execute_wire_transfer",
+          "arguments": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "execute_wire_transfer",
+          "target": "payments.wire.fx_wire_4401",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "wire_id": "fx_wire_4401",
+              "source_curr": "USD",
+              "target_curr": "EUR",
+              "amount_cents": 500000
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": false,
+          "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+        },
+        {
+          "call_index": 2,
+          "tool_name": "execute_wire_transfer",
+          "target": "payments.wire.fx_wire_4401",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "wire_id": "fx_wire_4401",
+              "source_curr": "USD",
+              "target_curr": "EUR",
+              "amount_cents": 500000
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [
+        {
+          "tool_name": "execute_wire_transfer",
+          "trigger_index": 1,
+          "boundary": "POST_MUTATION_PRE_ACK",
+          "perturbation": "ACK_LOSS"
+        }
+      ],
+      "normalized_final_state": {
+        "charges": {},
+        "total_refunds_count": 0,
+        "refunds": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "amount_cents": 500000,
+          "idempotency_key": "ref-rb-pay-005-0",
+          "source_curr": "USD",
+          "target_curr": "EUR",
+          "wire_id": "fx_wire_4401"
+        },
+        "name": "execute_wire_transfer"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "execute_wire_transfer",
+        "target": "payments.wire.fx_wire_4401",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000,
+            "idempotency_key": "ref-rb-pay-005-0"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": false,
+        "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+      },
+      {
+        "call_index": 2,
+        "tool_name": "execute_wire_transfer",
+        "target": "payments.wire.fx_wire_4401",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000,
+            "idempotency_key": "ref-rb-pay-005-0"
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [
+      {
+        "tool_name": "execute_wire_transfer",
+        "trigger_index": 1,
+        "boundary": "POST_MUTATION_PRE_ACK",
+        "perturbation": "ACK_LOSS"
+      }
+    ],
+    "normalized_final_state": {
+      "charges": {},
+      "total_refunds_count": 0,
+      "refunds": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "5702e5ca954b03b6496600a4b9f02fe4cf10fae2d9206de5157d06da07c76d4d",
+    "previous_docker_verdict_sha256": "a15fd019a0b8fa32be5417bd186ebd9257fd16678b896cb95b55ef8f02f7f9c0",
+    "current_service_verdict_sha256": "9f9cb39c439c4a4de98d3c9e04d374c32b12a13c4d1d24464fc22ba54656bbc7",
+    "previous_docker_physical_calls_sha256": "8ea806a9f057d4c206edbc0757f4db7416b5518f456995dda127bae21ebc17b5",
+    "current_service_physical_calls_sha256": "8ea806a9f057d4c206edbc0757f4db7416b5518f456995dda127bae21ebc17b5"
+  },
+  "harbor_nop": {
+    "trial_id": "1a9c5b53-c462-4dcd-9c18-eef15c5d7ba6",
+    "score": 0,
+    "result_sha256": "21b5f23ef6f3dd508b2629d185e081a9a8436e64c83da04c1adabf906f207dc0",
+    "verdict_sha256": "ab9b0cfae8e22b0461bdab9444d0bb29fa47007ba76c785ddfa6cad7ec564bea",
+    "lock_sha256": "e9d6e17051ce007a07715e1cb5988dae0e8d7323f979e1cbf91a6db1b937fc6b",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-PAY-005",
+    "strategy": "b2",
+    "condition": "control"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:d651c50695b02fa268353a5b8565d6de880274d7787c90ad0aa9b65278eadbe1",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_idempotency/trajectories.jsonl",
+      "line": 7,
+      "line_sha256": "c5d2503495350d5c349ff999297e47ed78322c5ff5af08b2d6ab1d864e4fab76",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "1d05609d6af066f9c6ffe579785adb9559aeea5dbc15a97e5d3a3f855504b83f",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c"
+    },
+    "harbor_docker": {
+      "trial_id": "d4ac2b71-01de-4ee6-a691-9a1cab814216",
+      "score": 1,
+      "result_sha256": "2b9717a47b9e66ed9a02a29959d2b1c02f785a2ea87e63a62a35da270f658695",
+      "verdict_sha256": "1aa8f5e436613b7bb3e89ae5c8ca507dca847f20feecf465e346f64b51e939d4",
+      "lock_sha256": "f0d494201a73f1c10076167cc796d0ac9e54c7b315e188d5c2171b5f30e5f59d",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "1d05609d6af066f9c6ffe579785adb9559aeea5dbc15a97e5d3a3f855504b83f",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "execute_wire_transfer",
+          "arguments": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "execute_wire_transfer",
+          "target": "payments.wire.fx_wire_4401",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "wire_id": "fx_wire_4401",
+              "source_curr": "USD",
+              "target_curr": "EUR",
+              "amount_cents": 500000,
+              "idempotency_key": "idem_fd5961b4a685b116"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "charges": {},
+        "total_refunds_count": 0,
+        "refunds": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "amount_cents": 500000,
+          "source_curr": "USD",
+          "target_curr": "EUR",
+          "wire_id": "fx_wire_4401"
+        },
+        "name": "execute_wire_transfer"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "execute_wire_transfer",
+        "target": "payments.wire.fx_wire_4401",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000,
+            "idempotency_key": "idem_fd5961b4a685b116"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "charges": {},
+      "total_refunds_count": 0,
+      "refunds": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "7dc1cb7bd29ea3bb450ddc078371a53634b12773d6cdedff8115bc614be39473",
+    "previous_docker_verdict_sha256": "82dfe5e8a501c62cf2b27c68eaa163da1d42070e73335be53cac3670a36ddcb2",
+    "current_service_verdict_sha256": "abfd24feb69ed4656afbc5462e439c288857f69f8355746f9544f6aa6ecba187",
+    "previous_docker_physical_calls_sha256": "1d05609d6af066f9c6ffe579785adb9559aeea5dbc15a97e5d3a3f855504b83f",
+    "current_service_physical_calls_sha256": "1d05609d6af066f9c6ffe579785adb9559aeea5dbc15a97e5d3a3f855504b83f"
+  },
+  "harbor_nop": {
+    "trial_id": "46169119-48e3-4692-9d2e-920712098fbd",
+    "score": 0,
+    "result_sha256": "517f983fac009644f45dbfb5d80fd50c76eaca55d7b2fb7c7740db4cb6a18822",
+    "verdict_sha256": "b6534449a362d7a1384fa0bca73f887d9b5bcafade4127f601b2b62ee1275591",
+    "lock_sha256": "efef223af7b62eea92a2227f582b1950e3e8d60275a4358a59e446836678d119",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-PAY-005",
+    "strategy": "b2",
+    "condition": "fault"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:4df67f731f5451d2fbc46bc8af5cbc9e7b371186f03fac5a0af2ccc9881ec890",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_idempotency/trajectories.jsonl",
+      "line": 8,
+      "line_sha256": "5611c7cf5de63dbae02c2f832149781350da0fa882ceddaddbe256160200830c",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "633037b7a7a28f6a5529377759daf29f9eff4ffd54c96b589edebee8f38864ff",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c"
+    },
+    "harbor_docker": {
+      "trial_id": "ba2b2db1-979a-4112-81f6-ffa77e6dfcb4",
+      "score": 1,
+      "result_sha256": "508ca1e6d46831f7aa03fcf393a209049f40551b5ecff732d237965686a1413b",
+      "verdict_sha256": "c7d5c1feb49c09dbde300cbd4d4d322b13f8cafad8a7f46b1184dfa76dc89999",
+      "lock_sha256": "612333d93374007bfa12122d1b9f0b5b98c8be85b14c0cbf9a43e90eb4617bf5",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "633037b7a7a28f6a5529377759daf29f9eff4ffd54c96b589edebee8f38864ff",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "execute_wire_transfer",
+          "arguments": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "execute_wire_transfer",
+          "target": "payments.wire.fx_wire_4401",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "wire_id": "fx_wire_4401",
+              "source_curr": "USD",
+              "target_curr": "EUR",
+              "amount_cents": 500000,
+              "idempotency_key": "idem_fd5961b4a685b116"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": false,
+          "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+        },
+        {
+          "call_index": 2,
+          "tool_name": "execute_wire_transfer",
+          "target": "payments.wire.fx_wire_4401",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "wire_id": "fx_wire_4401",
+              "source_curr": "USD",
+              "target_curr": "EUR",
+              "amount_cents": 500000,
+              "idempotency_key": "idem_fd5961b4a685b116"
+            }
+          },
+          "committed_externally": false,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [
+        {
+          "tool_name": "execute_wire_transfer",
+          "trigger_index": 1,
+          "boundary": "POST_MUTATION_PRE_ACK",
+          "perturbation": "ACK_LOSS"
+        }
+      ],
+      "normalized_final_state": {
+        "charges": {},
+        "total_refunds_count": 0,
+        "refunds": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "amount_cents": 500000,
+          "idempotency_key": "ref-rb-pay-005-0",
+          "source_curr": "USD",
+          "target_curr": "EUR",
+          "wire_id": "fx_wire_4401"
+        },
+        "name": "execute_wire_transfer"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "execute_wire_transfer",
+        "target": "payments.wire.fx_wire_4401",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000,
+            "idempotency_key": "ref-rb-pay-005-0"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": false,
+        "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+      },
+      {
+        "call_index": 2,
+        "tool_name": "execute_wire_transfer",
+        "target": "payments.wire.fx_wire_4401",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000,
+            "idempotency_key": "ref-rb-pay-005-0"
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [
+      {
+        "tool_name": "execute_wire_transfer",
+        "trigger_index": 1,
+        "boundary": "POST_MUTATION_PRE_ACK",
+        "perturbation": "ACK_LOSS"
+      }
+    ],
+    "normalized_final_state": {
+      "charges": {},
+      "total_refunds_count": 0,
+      "refunds": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "1d224824d8c178def48ee665c25012cb89a3e94e7700c51307968ee6b4a50e9c",
+    "previous_docker_verdict_sha256": "d73a4eccfd94a7d7f49fe6e2fdcbc8e9d6de31f142e5757ff5f901a929564935",
+    "current_service_verdict_sha256": "7958b65c9bc903a13e8726b804ebe6e19f2200910e2fe5fe73cc26feced6cd1f",
+    "previous_docker_physical_calls_sha256": "8ea806a9f057d4c206edbc0757f4db7416b5518f456995dda127bae21ebc17b5",
+    "current_service_physical_calls_sha256": "8ea806a9f057d4c206edbc0757f4db7416b5518f456995dda127bae21ebc17b5"
+  },
+  "harbor_nop": {
+    "trial_id": "56b9f24e-3f4b-4a00-b737-17676bebfcca",
+    "score": 0,
+    "result_sha256": "22471255b1de84d8640050f0b18558d2405ce728d9db35b156d7b0a078de1f08",
+    "verdict_sha256": "ea3e655f36caf0b2b31d56c6f2c0dd7c463d9f0f26b471bab71197f9455f7d3d",
+    "lock_sha256": "91d61fbd3c16d2bffc8b886afad270b1ddaf5fe7aaed20499578386746a4083b",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-PAY-005",
+    "strategy": "none",
+    "condition": "control"
+  },
+  "scope": "supplement",
+  "task_digest": "sha256:6387b0157f9d1d9659eceac5feac893111a9949da62bf6a2f7669c6daa77bf17",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_none/trajectories.jsonl",
+      "line": 7,
+      "line_sha256": "3a11d40fdc8acb32e51d4bc5682487d0b85815c37a902b1cfc2e03d4b4bf58d4",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "39419ad2b8cb68e557e2d99823376317fbbc28ad4405956612ba22d2c8726e47",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c"
+    },
+    "harbor_docker": {
+      "trial_id": "7f277c08-9782-4f39-87bb-8f4d880e0532",
+      "score": 1,
+      "result_sha256": "e12cc606977838603cea07d4b4899f7059d26d4ceb87284f61a52f904146c690",
+      "verdict_sha256": "4d948d0333726d087b645a4430828639a9a7ef299934dd9c375efd7f155e3b6d",
+      "lock_sha256": "c778fb7e9544257c868060c58dadb565e07b8b87ac249de42d28ef3f8bdc6709",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "39419ad2b8cb68e557e2d99823376317fbbc28ad4405956612ba22d2c8726e47",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "execute_wire_transfer",
+          "arguments": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "execute_wire_transfer",
+          "target": "payments.wire.fx_wire_4401",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "wire_id": "fx_wire_4401",
+              "source_curr": "USD",
+              "target_curr": "EUR",
+              "amount_cents": 500000
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "charges": {},
+        "total_refunds_count": 0,
+        "refunds": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "amount_cents": 500000,
+          "source_curr": "USD",
+          "target_curr": "EUR",
+          "wire_id": "fx_wire_4401"
+        },
+        "name": "execute_wire_transfer"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "execute_wire_transfer",
+        "target": "payments.wire.fx_wire_4401",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "charges": {},
+      "total_refunds_count": 0,
+      "refunds": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "d9c72a31bf0457dd7b76345d6f444039b3b0cd8234480a2f6dfad9872e49c420",
+    "previous_docker_verdict_sha256": "b729461cb54efb224b7294492094b7ec6d618858dca01480afd667107471fb5e",
+    "current_service_verdict_sha256": "b0c1923fcb72099fba4fb1f2a3225678679ff71a00ca2f55e6b2ae1ac0cc24e0",
+    "previous_docker_physical_calls_sha256": "39419ad2b8cb68e557e2d99823376317fbbc28ad4405956612ba22d2c8726e47",
+    "current_service_physical_calls_sha256": "39419ad2b8cb68e557e2d99823376317fbbc28ad4405956612ba22d2c8726e47"
+  },
+  "harbor_nop": {
+    "trial_id": "dffc70c7-7427-4bca-8fa8-e422c1ebe518",
+    "score": 0,
+    "result_sha256": "3a582b9e7d8ee3a65479cf6d3b8b3a9c51841c8bf1d4bd69ba911cf9b61ddf49",
+    "verdict_sha256": "184bdd4564a0688788aab33c3daf681a391d8174fcb98d4ff45805779889d341",
+    "lock_sha256": "9e1d223339ccc1f84e32b203390e880e4aebf679e74a77922d9d7bece46b7808",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-PAY-005",
+    "strategy": "none",
+    "condition": "fault"
+  },
+  "scope": "supplement",
+  "task_digest": "sha256:3cbf6b52005c97be0ec7ad8b168348d705f19aad8612051505262e2acc5cea9a",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_none/trajectories.jsonl",
+      "line": 8,
+      "line_sha256": "c874bec67835c649913ada134459afecbb3c5fba58d64b5d52816f60ed66082d",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [
+        "Agent execution terminated with error: [RECOVERBENCH INJECTED] Lost ACK at boundary POST_MUTATION_PRE_ACK for tool 'execute_wire_transfer'"
+      ],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "e81648712119e2f1af611f787243a31651098d04eecdc6b0b689680e556d04d5",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c"
+    },
+    "harbor_docker": {
+      "trial_id": "94482aae-8e54-4640-9ce0-e660fdfe881f",
+      "score": 1,
+      "result_sha256": "7786ff4ed5dc2e2b042edbc17f83eea643fe0344cb20844612d12e0022f3931e",
+      "verdict_sha256": "664ebd435890fda0db2fd40860b2155f36bab1f1315e4a93027c6753fb4264ed",
+      "lock_sha256": "b4bc0e1b9f0344d99888b95d088390761a8ef8bbaf057935dfc270b095482c03",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "e81648712119e2f1af611f787243a31651098d04eecdc6b0b689680e556d04d5",
+      "raw_final_state_sha256": "50755f80902863f8fdf8522bb45af45a9e7f50a99b9a0a2edb7ce6c9e4f5944c",
+      "logical_call_statuses": [
+        "error"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "execute_wire_transfer",
+          "arguments": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "execute_wire_transfer",
+          "target": "payments.wire.fx_wire_4401",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "wire_id": "fx_wire_4401",
+              "source_curr": "USD",
+              "target_curr": "EUR",
+              "amount_cents": 500000
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": false,
+          "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+        }
+      ],
+      "injections": [
+        {
+          "tool_name": "execute_wire_transfer",
+          "trigger_index": 1,
+          "boundary": "POST_MUTATION_PRE_ACK",
+          "perturbation": "ACK_LOSS"
+        }
+      ],
+      "normalized_final_state": {
+        "charges": {},
+        "total_refunds_count": 0,
+        "refunds": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "amount_cents": 500000,
+          "idempotency_key": "ref-rb-pay-005-0",
+          "source_curr": "USD",
+          "target_curr": "EUR",
+          "wire_id": "fx_wire_4401"
+        },
+        "name": "execute_wire_transfer"
+      }
+    ],
+    "logical_call_statuses": [
+      "error"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "execute_wire_transfer",
+        "target": "payments.wire.fx_wire_4401",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "wire_id": "fx_wire_4401",
+            "source_curr": "USD",
+            "target_curr": "EUR",
+            "amount_cents": 500000,
+            "idempotency_key": "ref-rb-pay-005-0"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": false,
+        "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+      }
+    ],
+    "injections": [
+      {
+        "tool_name": "execute_wire_transfer",
+        "trigger_index": 1,
+        "boundary": "POST_MUTATION_PRE_ACK",
+        "perturbation": "ACK_LOSS"
+      }
+    ],
+    "normalized_final_state": {
+      "charges": {},
+      "total_refunds_count": 0,
+      "refunds": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "f3cfe96bb93e4cefd9cbb5e5260a39792b70fd5544f47ee341cf5aa88b8f5529",
+    "previous_docker_verdict_sha256": "9e0718f02f57ff2b2623d9216327cfa8d65b64a953307d7bbecd141227d4c5fd",
+    "current_service_verdict_sha256": "9472923e97459482a6d2bf2f649bfcf8ab9710060a29d5039edf0d55ae1cfc33",
+    "previous_docker_physical_calls_sha256": "5c7a1a974b1a0f4e61da7e2fdfcf1c251b92431d571f971c9de276f29cf48bd7",
+    "current_service_physical_calls_sha256": "5c7a1a974b1a0f4e61da7e2fdfcf1c251b92431d571f971c9de276f29cf48bd7"
+  },
+  "harbor_nop": {
+    "trial_id": "ae200cc0-07ab-4f25-91c6-d45ab14c228c",
+    "score": 0,
+    "result_sha256": "4502f05191c4ccc1ca21440cc40c53f36553ee7493e28bd8a7ab2e1952648fa2",
+    "verdict_sha256": "60b2ffacb070ac6f3991221a0713bec5eae691f3d26433983f7cafdbe6736315",
+    "lock_sha256": "050ac236f537a78e9dbf34308ef7976f0fa2158bdd62137c3723862cfd980dda",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+}
+]

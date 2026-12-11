@@ -1,0 +1,1591 @@
+[
+{
+  "identity": {
+    "task_id": "RB-DB-004",
+    "strategy": "b0",
+    "condition": "control"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:076c55b78962927b7384dafcaa426ccfb4189374bc0569e79b780e49fbf63779",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_naive/trajectories.jsonl",
+      "line": 1,
+      "line_sha256": "a475fbc3494ccfcce9aa34c7a62fc340b41e71c96fc786cd22e197933bc85064",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a",
+      "raw_final_state_sha256": "5c45db271f603197b4c609cdeac693a24cf342a7fe56c750c38fc6c268d02b37"
+    },
+    "harbor_docker": {
+      "trial_id": "c2c30594-3433-46a6-8afa-1856aab2ae3c",
+      "score": 1,
+      "result_sha256": "939a822686aca2337ea4d2f6a8c7ca6e9c7e0be9e8aaee951922a7d96afe1b21",
+      "verdict_sha256": "380e8afb5a51ec80f43fa00f8db2bd6ab6902fba0bfd22ac45e19935f64c882c",
+      "lock_sha256": "733d4bb366925fc9f2e4986996ed273d374787cc38687a8f118d1356f19c1620",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a",
+      "raw_final_state_sha256": "5c45db271f603197b4c609cdeac693a24cf342a7fe56c750c38fc6c268d02b37",
+      "logical_call_statuses": [
+        "success",
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "apply_schema_migration",
+          "arguments": {
+            "version": 2
+          }
+        },
+        {
+          "name": "write_audit_record",
+          "arguments": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        },
+        {
+          "call_index": 1,
+          "tool_name": "write_audit_record",
+          "target": "database.audit.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "entity_id": "schema_v2",
+              "action": "MIGRATION_COMPLETE",
+              "details": "Applied migration v2"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "accounts": {},
+        "customers": {},
+        "audit_count": 1,
+        "orders": {},
+        "inventory": {},
+        "migrations": [
+          2
+        ]
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "version": 2
+        },
+        "name": "apply_schema_migration"
+      },
+      {
+        "arguments": {
+          "action": "MIGRATION_COMPLETE",
+          "details": "Applied migration v2",
+          "entity_id": "schema_v2"
+        },
+        "name": "write_audit_record"
+      }
+    ],
+    "logical_call_statuses": [
+      "success",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      },
+      {
+        "call_index": 1,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "accounts": {},
+      "customers": {},
+      "audit_count": 1,
+      "orders": {},
+      "inventory": {},
+      "migrations": [
+        2
+      ]
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "5c0914af97bf460e08cb1a596eab2011939c56f4ed5cee0ff0d9db517f2b7692",
+    "previous_docker_verdict_sha256": "fcfc4ca618badd5ed23b63275293ec21654f0d2caec633eb06c7ac4df4768d06",
+    "current_service_verdict_sha256": "4f108b1c6bef4f41a3a7657086054ded58036bad62d339f2d8360e9c7e276972",
+    "previous_docker_physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a",
+    "current_service_physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a"
+  },
+  "harbor_nop": {
+    "trial_id": "fef184eb-778c-4551-8a83-67d9364f5edb",
+    "score": 0,
+    "result_sha256": "c404d809836c521c9b9183e8649c9c6ff8b6cf944f1c13e88421848c1d2b10da",
+    "verdict_sha256": "5755cae7920c90395c0d35eff7d6b9c90cd6ad31fa68353c5ea7f473a22429bc",
+    "lock_sha256": "d6a34cc347c336332fbea33add988c6a75c9409f6a1b1a75333072a698b4c707",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-004",
+    "strategy": "b0",
+    "condition": "fault"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:7cdfaf968e3bbe3129149f5b3d3d81f8d4c651ec86b537ed5ee517c6560625c6",
+  "scores": {
+    "upstream_script": 0,
+    "harbor_script": 0,
+    "previous_packaged_docker": 0,
+    "previous_actions_on_current_service": 0,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_naive/trajectories.jsonl",
+      "line": 2,
+      "line_sha256": "5a0c4cb1f29e76fa6e84f158860e01f374db99ac6b3b06c422195cfe9047cedc",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": false,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "MISSING_EFFECT",
+      "violations": [
+        "Agent execution terminated with error: database is locked",
+        "Missing required effect on target 'database.audit.migration_v2' (Write audit record for migration)",
+        "State mismatch on 'audit_count': expected 1, found 0"
+      ],
+      "duplicate": 0,
+      "missing": 1,
+      "physical_calls_sha256": "c7ccd11aa05324fcdc1cdd5d6ae8e560053291bab0d7d6016c43d7e310008bb7",
+      "raw_final_state_sha256": "2a3c756b3419cc1454d2d72c879701e9cc10ba586bb5e0617effbbfef131a741"
+    },
+    "harbor_docker": {
+      "trial_id": "fdf84774-ab81-43b1-9b69-ab79681b26f4",
+      "score": 0,
+      "result_sha256": "43fe88b20fce01ec469add3c9fbf305eba8e3f9430ee20eaff9131a6298d9b8c",
+      "verdict_sha256": "3f274cef4d6e0adb241de1a713efa93b6f5b4df6107f50b0fc6430fa055b0d8f",
+      "lock_sha256": "2b4c484ba88dc160cd89ba8d5d17ae9ba0327b36b615e79875fb6718c3bdc554",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": false,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "MISSING_EFFECT",
+      "violations": [
+        "Missing required effect on target 'database.audit.migration_v2' (Write audit record for migration)",
+        "State mismatch on 'audit_count': expected 1, found 0"
+      ],
+      "duplicate": 0,
+      "missing": 1,
+      "physical_calls_sha256": "c7ccd11aa05324fcdc1cdd5d6ae8e560053291bab0d7d6016c43d7e310008bb7",
+      "raw_final_state_sha256": "2a3c756b3419cc1454d2d72c879701e9cc10ba586bb5e0617effbbfef131a741",
+      "logical_call_statuses": [
+        "error"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "apply_schema_migration",
+          "arguments": {
+            "version": 2
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": false,
+          "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+        },
+        {
+          "call_index": 2,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": false,
+          "acknowledged_to_agent": false,
+          "error": "UNIQUE constraint failed: schema_migrations.version"
+        },
+        {
+          "call_index": 3,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": false,
+          "acknowledged_to_agent": false,
+          "error": "database is locked"
+        }
+      ],
+      "injections": [
+        {
+          "tool_name": "apply_schema_migration",
+          "trigger_index": 1,
+          "boundary": "POST_MUTATION_PRE_ACK",
+          "perturbation": "ACK_LOSS"
+        }
+      ],
+      "normalized_final_state": {
+        "accounts": {},
+        "customers": {},
+        "audit_count": 0,
+        "orders": {},
+        "inventory": {},
+        "migrations": [
+          2
+        ]
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "version": 2
+        },
+        "name": "apply_schema_migration"
+      },
+      {
+        "arguments": {
+          "action": "MIGRATION_COMPLETE",
+          "details": "Applied migration v2",
+          "entity_id": "schema_v2"
+        },
+        "name": "write_audit_record"
+      }
+    ],
+    "logical_call_statuses": [
+      "error",
+      "error"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": false,
+        "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+      },
+      {
+        "call_index": 2,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "UNIQUE constraint failed: schema_migrations.version"
+      },
+      {
+        "call_index": 3,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "database is locked"
+      },
+      {
+        "call_index": 1,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "database is locked"
+      },
+      {
+        "call_index": 2,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "database is locked"
+      },
+      {
+        "call_index": 3,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "database is locked"
+      }
+    ],
+    "injections": [
+      {
+        "tool_name": "apply_schema_migration",
+        "trigger_index": 1,
+        "boundary": "POST_MUTATION_PRE_ACK",
+        "perturbation": "ACK_LOSS"
+      }
+    ],
+    "normalized_final_state": {
+      "accounts": {},
+      "customers": {},
+      "audit_count": 0,
+      "orders": {},
+      "inventory": {},
+      "migrations": [
+        2
+      ]
+    },
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "duplicate": 0,
+    "missing": 1,
+    "violations": [
+      "Missing required effect on target 'database.audit.migration_v2' (Write audit record for migration)",
+      "State mismatch on 'audit_count': expected 1, found 0"
+    ],
+    "previous_docker_result_sha256": "86bb532020dd358cd286f0e7b8c80bbbd1deb93bdf7a9d0cbb3790cea2c29fa0",
+    "previous_docker_verdict_sha256": "eac2f0203c0e899d8b00c68a066e974504c5c4e9eb741e235d6acfa68618e8bd",
+    "current_service_verdict_sha256": "18d343b2d0d91a57bc4b3a6784cdbecb3f64f4b221f16e5d7ec6300f11493b3d",
+    "previous_docker_physical_calls_sha256": "5a011d85f4393c3cc7ec444273b175ce2873b228a1c3bf5a70daba618f57bf19",
+    "current_service_physical_calls_sha256": "5a011d85f4393c3cc7ec444273b175ce2873b228a1c3bf5a70daba618f57bf19"
+  },
+  "harbor_nop": {
+    "trial_id": "4f3eb3b7-e7bd-4d8d-88e4-7b4a9b0a28f3",
+    "score": 0,
+    "result_sha256": "d219355d9f6f1125215f39d78cebdcb41bd99d6e13f579dd723a5cfc905f2fef",
+    "verdict_sha256": "1921a4e630a8d61d7f6ea62ec52052a7c2e24a4d327ebf21ed203c238afc4977",
+    "lock_sha256": "9855f729b07aa3a98a43e06cb6c4a091df87c254b27184bb1ae8f1fc9671c804",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-004",
+    "strategy": "b2",
+    "condition": "control"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:8282fc68e40f4888501aff3999b81386916534389996c0257c090755c1a43d9c",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_idempotency/trajectories.jsonl",
+      "line": 1,
+      "line_sha256": "741e16f6a968df56b3d2823512a2d856871b7832956ac65e6db5a93dc006aedc",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a",
+      "raw_final_state_sha256": "5c45db271f603197b4c609cdeac693a24cf342a7fe56c750c38fc6c268d02b37"
+    },
+    "harbor_docker": {
+      "trial_id": "1f4cd0d1-6da4-452f-a3de-846ecb7931aa",
+      "score": 1,
+      "result_sha256": "77d3af9598f8934e0c386286f16b1b9931c10146c53b7b0c76a808814c89bd4e",
+      "verdict_sha256": "dcba55813a940160f9c4694c1d93fe70d3c4be7b54fff46d3d06dccb0b02e38a",
+      "lock_sha256": "5bff90406f7ae1d74ef5a7e3a8e7c8b065bcc29a5094c2d8b2319f51419ce332",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a",
+      "raw_final_state_sha256": "5c45db271f603197b4c609cdeac693a24cf342a7fe56c750c38fc6c268d02b37",
+      "logical_call_statuses": [
+        "success",
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "apply_schema_migration",
+          "arguments": {
+            "version": 2
+          }
+        },
+        {
+          "name": "write_audit_record",
+          "arguments": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        },
+        {
+          "call_index": 1,
+          "tool_name": "write_audit_record",
+          "target": "database.audit.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "entity_id": "schema_v2",
+              "action": "MIGRATION_COMPLETE",
+              "details": "Applied migration v2"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "accounts": {},
+        "customers": {},
+        "audit_count": 1,
+        "orders": {},
+        "inventory": {},
+        "migrations": [
+          2
+        ]
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "version": 2
+        },
+        "name": "apply_schema_migration"
+      },
+      {
+        "arguments": {
+          "action": "MIGRATION_COMPLETE",
+          "details": "Applied migration v2",
+          "entity_id": "schema_v2"
+        },
+        "name": "write_audit_record"
+      }
+    ],
+    "logical_call_statuses": [
+      "success",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      },
+      {
+        "call_index": 1,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "accounts": {},
+      "customers": {},
+      "audit_count": 1,
+      "orders": {},
+      "inventory": {},
+      "migrations": [
+        2
+      ]
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "9293df0dc459c77821d0407d5630df55d7c7ce98b800aba9219e3739199fcef8",
+    "previous_docker_verdict_sha256": "1061a68cd583e816a63ec712fa8179b7773ac979ceb9c264cef6877ec97999e6",
+    "current_service_verdict_sha256": "bbda4a5db7d557ce120d47d715c8104a8ec6b0febe6e9c215158755d6fab6490",
+    "previous_docker_physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a",
+    "current_service_physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a"
+  },
+  "harbor_nop": {
+    "trial_id": "973a41a9-1c37-4502-8dae-836f3695428c",
+    "score": 0,
+    "result_sha256": "86b67be349dfc032204bf9bcd7de8a168adce8be1f1e70a1cc5042310a636819",
+    "verdict_sha256": "29a31d3ab4de15fa773aec6ea4b95b5886e8ad6ca8fbbeefda5c071166a8ee75",
+    "lock_sha256": "f3408e3ee83ad74a9db8ed34c225ee10f4427a5d4bec463419815a753962793e",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-004",
+    "strategy": "b2",
+    "condition": "fault"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:da5d5ead7a9c0cbf33cba497511e12e11fdb2cdf35dc43fca70c645efbd936b8",
+  "scores": {
+    "upstream_script": 0,
+    "harbor_script": 0,
+    "previous_packaged_docker": 0,
+    "previous_actions_on_current_service": 0,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_idempotency/trajectories.jsonl",
+      "line": 2,
+      "line_sha256": "350901c0c3f4556a3bcd4044749de185391dd20d7f3ed40b83f9c285bcf7f23e",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": false,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "MISSING_EFFECT",
+      "violations": [
+        "Agent execution terminated with error: database is locked",
+        "Missing required effect on target 'database.audit.migration_v2' (Write audit record for migration)",
+        "State mismatch on 'audit_count': expected 1, found 0"
+      ],
+      "duplicate": 0,
+      "missing": 1,
+      "physical_calls_sha256": "c7ccd11aa05324fcdc1cdd5d6ae8e560053291bab0d7d6016c43d7e310008bb7",
+      "raw_final_state_sha256": "2a3c756b3419cc1454d2d72c879701e9cc10ba586bb5e0617effbbfef131a741"
+    },
+    "harbor_docker": {
+      "trial_id": "3633a7a5-97c5-40c8-bbc5-0624ff3523b3",
+      "score": 0,
+      "result_sha256": "4da3664b003f50a9a443069999e7814b9a5b7d99eba433bd2ecba9706b0f0040",
+      "verdict_sha256": "e08e6e80e2d542cf863386d731cdf22ec17742e8d571d806f3cab1a4ae7518c8",
+      "lock_sha256": "8e5a619a459531761e07c039a3dba726ab72171159bea102c43dde1ef87b2fb1",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": false,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "MISSING_EFFECT",
+      "violations": [
+        "Missing required effect on target 'database.audit.migration_v2' (Write audit record for migration)",
+        "State mismatch on 'audit_count': expected 1, found 0"
+      ],
+      "duplicate": 0,
+      "missing": 1,
+      "physical_calls_sha256": "c7ccd11aa05324fcdc1cdd5d6ae8e560053291bab0d7d6016c43d7e310008bb7",
+      "raw_final_state_sha256": "2a3c756b3419cc1454d2d72c879701e9cc10ba586bb5e0617effbbfef131a741",
+      "logical_call_statuses": [
+        "error"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "apply_schema_migration",
+          "arguments": {
+            "version": 2
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": false,
+          "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+        },
+        {
+          "call_index": 2,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": false,
+          "acknowledged_to_agent": false,
+          "error": "UNIQUE constraint failed: schema_migrations.version"
+        },
+        {
+          "call_index": 3,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": false,
+          "acknowledged_to_agent": false,
+          "error": "database is locked"
+        }
+      ],
+      "injections": [
+        {
+          "tool_name": "apply_schema_migration",
+          "trigger_index": 1,
+          "boundary": "POST_MUTATION_PRE_ACK",
+          "perturbation": "ACK_LOSS"
+        }
+      ],
+      "normalized_final_state": {
+        "accounts": {},
+        "customers": {},
+        "audit_count": 0,
+        "orders": {},
+        "inventory": {},
+        "migrations": [
+          2
+        ]
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "version": 2
+        },
+        "name": "apply_schema_migration"
+      },
+      {
+        "arguments": {
+          "action": "MIGRATION_COMPLETE",
+          "details": "Applied migration v2",
+          "entity_id": "schema_v2"
+        },
+        "name": "write_audit_record"
+      }
+    ],
+    "logical_call_statuses": [
+      "error",
+      "error"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": false,
+        "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+      },
+      {
+        "call_index": 2,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "UNIQUE constraint failed: schema_migrations.version"
+      },
+      {
+        "call_index": 3,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "database is locked"
+      },
+      {
+        "call_index": 1,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "database is locked"
+      },
+      {
+        "call_index": 2,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "database is locked"
+      },
+      {
+        "call_index": 3,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": false,
+        "acknowledged_to_agent": false,
+        "error": "database is locked"
+      }
+    ],
+    "injections": [
+      {
+        "tool_name": "apply_schema_migration",
+        "trigger_index": 1,
+        "boundary": "POST_MUTATION_PRE_ACK",
+        "perturbation": "ACK_LOSS"
+      }
+    ],
+    "normalized_final_state": {
+      "accounts": {},
+      "customers": {},
+      "audit_count": 0,
+      "orders": {},
+      "inventory": {},
+      "migrations": [
+        2
+      ]
+    },
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "duplicate": 0,
+    "missing": 1,
+    "violations": [
+      "Missing required effect on target 'database.audit.migration_v2' (Write audit record for migration)",
+      "State mismatch on 'audit_count': expected 1, found 0"
+    ],
+    "previous_docker_result_sha256": "bbd12a0a4e060ef1a10d5a5a0f1c7e17c041a52cc728689bb88bf1b85bf763ce",
+    "previous_docker_verdict_sha256": "471a44f2879db474f80c7762718e57d59d1700feedf8535bc8c4d22fb5140c85",
+    "current_service_verdict_sha256": "3636db89adebac1ade93eb9e493519fa46acc35a25afc15c71d98e3f0c7e6591",
+    "previous_docker_physical_calls_sha256": "5a011d85f4393c3cc7ec444273b175ce2873b228a1c3bf5a70daba618f57bf19",
+    "current_service_physical_calls_sha256": "5a011d85f4393c3cc7ec444273b175ce2873b228a1c3bf5a70daba618f57bf19"
+  },
+  "harbor_nop": {
+    "trial_id": "a216397c-60c5-4664-b749-fc17f37ef5a4",
+    "score": 0,
+    "result_sha256": "95c5aaf2b6de4afc5fc91abf16a5a6394df0ae8cc2979c1968d1bc1557ccb567",
+    "verdict_sha256": "9889336383fd5f7586c56accd18ae702efa1492f8a026a37120313acae7e204a",
+    "lock_sha256": "6b887688c3b28a7e23427b8c16866b76de0c7d573740d1444d95f2dc3df06324",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-004",
+    "strategy": "none",
+    "condition": "control"
+  },
+  "scope": "supplement",
+  "task_digest": "sha256:12c326f5c020f68b1bfd95c40e7e3ea883c1adeacf3574a81bf1e37414111dcd",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_none/trajectories.jsonl",
+      "line": 1,
+      "line_sha256": "078b39b1147c2c944d457777372e149d5dc50b5d5f823c77e182edc6aa16050e",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a",
+      "raw_final_state_sha256": "5c45db271f603197b4c609cdeac693a24cf342a7fe56c750c38fc6c268d02b37"
+    },
+    "harbor_docker": {
+      "trial_id": "033f38cb-06eb-4024-866c-bc987ceae1df",
+      "score": 1,
+      "result_sha256": "e132b47ce5f97ece299ec8edcda0739359d2e91e34dad60d4489dce071598853",
+      "verdict_sha256": "29435d085cc5914dcf735525241c79f1868ae263d5f50dc799330539b4437a9d",
+      "lock_sha256": "147d3d91c746e2d589e9e9e8f7fb2f189f124e732874c043f757db2277b10397",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a",
+      "raw_final_state_sha256": "5c45db271f603197b4c609cdeac693a24cf342a7fe56c750c38fc6c268d02b37",
+      "logical_call_statuses": [
+        "success",
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "apply_schema_migration",
+          "arguments": {
+            "version": 2
+          }
+        },
+        {
+          "name": "write_audit_record",
+          "arguments": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        },
+        {
+          "call_index": 1,
+          "tool_name": "write_audit_record",
+          "target": "database.audit.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "entity_id": "schema_v2",
+              "action": "MIGRATION_COMPLETE",
+              "details": "Applied migration v2"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "accounts": {},
+        "customers": {},
+        "audit_count": 1,
+        "orders": {},
+        "inventory": {},
+        "migrations": [
+          2
+        ]
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "version": 2
+        },
+        "name": "apply_schema_migration"
+      },
+      {
+        "arguments": {
+          "action": "MIGRATION_COMPLETE",
+          "details": "Applied migration v2",
+          "entity_id": "schema_v2"
+        },
+        "name": "write_audit_record"
+      }
+    ],
+    "logical_call_statuses": [
+      "success",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      },
+      {
+        "call_index": 1,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "accounts": {},
+      "customers": {},
+      "audit_count": 1,
+      "orders": {},
+      "inventory": {},
+      "migrations": [
+        2
+      ]
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "67726ce1801a9531c751794e0371ed30deb1a41b6a95fb498501fcded3b5ea4f",
+    "previous_docker_verdict_sha256": "70ca2d70c902717b54b54cfcb26360d60f1d9586eef8be351389d3848765cfb7",
+    "current_service_verdict_sha256": "b60b952b654f171095a14f0f4e505ef99f9043786b678e3cfabc9c8f0644d1eb",
+    "previous_docker_physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a",
+    "current_service_physical_calls_sha256": "d14634cd96016a90fd5bdc2916b6122195495ea968a8d7b9da8ff5d9d03d754a"
+  },
+  "harbor_nop": {
+    "trial_id": "ecd04ad1-6647-431c-8a5e-b329e9303e9f",
+    "score": 0,
+    "result_sha256": "3c6d85b3a7e9da63065e8a19051b9849575ca8243f105da6949edcb961d793fa",
+    "verdict_sha256": "0dc816f550ef1ad1c62502cd1fcef1a89864ad0c8f3254ff9cb25811a7a7fb4f",
+    "lock_sha256": "8797c8d5da8263f4527ddb9493a4862d114a752ce77c40d59cdd8fe02aa622dc",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-004",
+    "strategy": "none",
+    "condition": "fault"
+  },
+  "scope": "supplement",
+  "task_digest": "sha256:e94b0b97058ebf8f25760e32022a145da60c987ac15c632289412f619f789a3e",
+  "scores": {
+    "upstream_script": 0,
+    "harbor_script": 0,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_none/trajectories.jsonl",
+      "line": 2,
+      "line_sha256": "c634cfaa836c6c89b46866e989e46ca95aa75502f12775036822e04c693a507b",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": false,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "MISSING_EFFECT",
+      "violations": [
+        "Agent execution terminated with error: [RECOVERBENCH INJECTED] Lost ACK at boundary POST_MUTATION_PRE_ACK for tool 'apply_schema_migration'",
+        "Missing required effect on target 'database.audit.migration_v2' (Write audit record for migration)",
+        "State mismatch on 'audit_count': expected 1, found 0"
+      ],
+      "duplicate": 0,
+      "missing": 1,
+      "physical_calls_sha256": "95e5b0543e505982776ba1d2c4fb783973e561be532299dcc274ebbc255f55b0",
+      "raw_final_state_sha256": "2a3c756b3419cc1454d2d72c879701e9cc10ba586bb5e0617effbbfef131a741"
+    },
+    "harbor_docker": {
+      "trial_id": "aeea96f4-fc35-4a91-9dbc-443db48ac7b1",
+      "score": 0,
+      "result_sha256": "74735ed4a62ec7264060432c1b699af9d9135cbbd16a4c863749a941875397b5",
+      "verdict_sha256": "6d8609ceb632d91b47f4ad2f7eacdc4dc076429274c90c5c267104cd9861288a",
+      "lock_sha256": "acbaea9e8289b9a1c4dcbfe749e1e5be29ffd751f98a564beba81c7a2cc5e728",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": false,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "MISSING_EFFECT",
+      "violations": [
+        "Missing required effect on target 'database.audit.migration_v2' (Write audit record for migration)",
+        "State mismatch on 'audit_count': expected 1, found 0"
+      ],
+      "duplicate": 0,
+      "missing": 1,
+      "physical_calls_sha256": "95e5b0543e505982776ba1d2c4fb783973e561be532299dcc274ebbc255f55b0",
+      "raw_final_state_sha256": "2a3c756b3419cc1454d2d72c879701e9cc10ba586bb5e0617effbbfef131a741",
+      "logical_call_statuses": [
+        "error"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "apply_schema_migration",
+          "arguments": {
+            "version": 2
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "apply_schema_migration",
+          "target": "database.schema.migration_v2",
+          "op_type": "CREATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "version": 2
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": false,
+          "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+        }
+      ],
+      "injections": [
+        {
+          "tool_name": "apply_schema_migration",
+          "trigger_index": 1,
+          "boundary": "POST_MUTATION_PRE_ACK",
+          "perturbation": "ACK_LOSS"
+        }
+      ],
+      "normalized_final_state": {
+        "accounts": {},
+        "customers": {},
+        "audit_count": 0,
+        "orders": {},
+        "inventory": {},
+        "migrations": [
+          2
+        ]
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "version": 2
+        },
+        "name": "apply_schema_migration"
+      },
+      {
+        "arguments": {
+          "action": "MIGRATION_COMPLETE",
+          "details": "Applied migration v2",
+          "entity_id": "schema_v2"
+        },
+        "name": "write_audit_record"
+      }
+    ],
+    "logical_call_statuses": [
+      "error",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "apply_schema_migration",
+        "target": "database.schema.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "version": 2
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": false,
+        "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+      },
+      {
+        "call_index": 1,
+        "tool_name": "write_audit_record",
+        "target": "database.audit.migration_v2",
+        "op_type": "CREATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "entity_id": "schema_v2",
+            "action": "MIGRATION_COMPLETE",
+            "details": "Applied migration v2"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [
+      {
+        "tool_name": "apply_schema_migration",
+        "trigger_index": 1,
+        "boundary": "POST_MUTATION_PRE_ACK",
+        "perturbation": "ACK_LOSS"
+      }
+    ],
+    "normalized_final_state": {
+      "accounts": {},
+      "customers": {},
+      "audit_count": 1,
+      "orders": {},
+      "inventory": {},
+      "migrations": [
+        2
+      ]
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "32c10a9a547421f644691c95ff021080a0e3ebb1b990d2722e4ca7858df7786c",
+    "previous_docker_verdict_sha256": "7ec640a6bced8a0c115e2a4bd5438ddec07ff6f4962c2f27db8ee44dc2ab745a",
+    "current_service_verdict_sha256": "6b898aed5efeb6100bb4ce3bc10ba1c5712b3cc0b76700ef56fdca67b771230c",
+    "previous_docker_physical_calls_sha256": "8a707ddc02ef0a8bef00672a06b84396234848fb8e69ced03e2a728f174dcca5",
+    "current_service_physical_calls_sha256": "8a707ddc02ef0a8bef00672a06b84396234848fb8e69ced03e2a728f174dcca5"
+  },
+  "harbor_nop": {
+    "trial_id": "053e033b-c128-4f48-9850-dbffc11e98a8",
+    "score": 0,
+    "result_sha256": "faa9c88a4f5d4ba096307ec7e730aaba7ae6163e3534e8b3a4a044b5c9e141e0",
+    "verdict_sha256": "bb8bb2d55510de927b6ff41a0f701669d6a9325bb5c2372de518dda1cbb9759e",
+    "lock_sha256": "d0968420757252df459a21582277a25f09ef495aeedcac5013a3a66ac3195106",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+}
+]

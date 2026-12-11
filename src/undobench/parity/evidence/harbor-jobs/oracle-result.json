@@ -1,0 +1,113 @@
+{
+    "schema_version": 1,
+    "id": "9970577a-ac95-4e55-82e6-183d33220f35",
+    "started_at": "2026-12-11T00:59:54.237425",
+    "updated_at": "2026-12-11T01:07:13.415983",
+    "finished_at": "2026-12-11T01:07:13.415983",
+    "n_total_trials": 72,
+    "stats": {
+        "n_completed_trials": 72,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__undobench-autoadapter": {
+                "n_trials": 72,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.7638888888888888
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "undobench-autoadapter-rb-cloud-0__cDHxfbo",
+                            "undobench-autoadapter-rb-cloud-0__aJGztPD",
+                            "undobench-autoadapter-rb-cloud-0__AJFtJic",
+                            "undobench-autoadapter-rb-cloud-0__g73qhue",
+                            "undobench-autoadapter-rb-cloud-0__AKT8ASi",
+                            "undobench-autoadapter-rb-cloud-0__hLwnmNz",
+                            "undobench-autoadapter-rb-crm-004__xtoDg4h",
+                            "undobench-autoadapter-rb-crm-004__FF2NAL4",
+                            "undobench-autoadapter-rb-crm-004__EPVHXjc",
+                            "undobench-autoadapter-rb-crm-004__SygSPAN",
+                            "undobench-autoadapter-rb-db-004__g7dJpf8",
+                            "undobench-autoadapter-rb-db-004__dGtGD6f",
+                            "undobench-autoadapter-rb-db-004__iFKELEp",
+                            "undobench-autoadapter-rb-db-005__uEvVSA5",
+                            "undobench-autoadapter-rb-db-005__Uu3eTGX",
+                            "undobench-autoadapter-rb-db-005__pB9rFFm",
+                            "undobench-autoadapter-rb-db-005__8DGdFgT",
+                            "undobench-autoadapter-rb-git-004__WxjwdgK",
+                            "undobench-autoadapter-rb-git-004__PXf6cko",
+                            "undobench-autoadapter-rb-git-004__kPAWuCM",
+                            "undobench-autoadapter-rb-git-004__xyayM3D",
+                            "undobench-autoadapter-rb-git-004__qWUgh9T",
+                            "undobench-autoadapter-rb-git-004__uiLH36v",
+                            "undobench-autoadapter-rb-msg-004__umzbkPM",
+                            "undobench-autoadapter-rb-msg-004__qQqFMDn",
+                            "undobench-autoadapter-rb-msg-004__RT3HMvp",
+                            "undobench-autoadapter-rb-msg-004__JYPVqjr",
+                            "undobench-autoadapter-rb-msg-005__ZzQg6s5",
+                            "undobench-autoadapter-rb-msg-005__SpsRraG",
+                            "undobench-autoadapter-rb-msg-005__nnnQeor",
+                            "undobench-autoadapter-rb-msg-005__TDYyut7",
+                            "undobench-autoadapter-rb-msg-005__bPcywLR",
+                            "undobench-autoadapter-rb-pay-004__w45YkxP",
+                            "undobench-autoadapter-rb-pay-004__kWiTAkg",
+                            "undobench-autoadapter-rb-pay-004__kXmn7Jq",
+                            "undobench-autoadapter-rb-pay-004__cxVDVRQ",
+                            "undobench-autoadapter-rb-pay-004__MPauTLp",
+                            "undobench-autoadapter-rb-pay-005__3JtHCcJ",
+                            "undobench-autoadapter-rb-pay-005__gLcASoW",
+                            "undobench-autoadapter-rb-pay-005__gPcvddC",
+                            "undobench-autoadapter-rb-pay-005__cta4QEz",
+                            "undobench-autoadapter-rb-pay-005__65Mk6Tw",
+                            "undobench-autoadapter-rb-stor-00__q5JL9nZ",
+                            "undobench-autoadapter-rb-stor-00__sJgkhgf",
+                            "undobench-autoadapter-rb-stor-00__uejnwTx",
+                            "undobench-autoadapter-rb-stor-00__and2Ztw",
+                            "undobench-autoadapter-rb-stor-00__kTPPAWF",
+                            "undobench-autoadapter-rb-stor-00__CpCeneL",
+                            "undobench-autoadapter-rb-stor-00__inNL2JV",
+                            "undobench-autoadapter-rb-stor-00__nHDtUMJ",
+                            "undobench-autoadapter-rb-stor-00__xrBhWb7",
+                            "undobench-autoadapter-rb-stor-00__LEwM42K",
+                            "undobench-autoadapter-rb-tick-00__mErvPoe",
+                            "undobench-autoadapter-rb-tick-00__CrNKAqu",
+                            "undobench-autoadapter-rb-tick-00__iMhFGaH"
+                        ],
+                        "0.0": [
+                            "undobench-autoadapter-rb-crm-004__onPuf4n",
+                            "undobench-autoadapter-rb-crm-004__9i7p2F9",
+                            "undobench-autoadapter-rb-db-004__cfaCuav",
+                            "undobench-autoadapter-rb-db-004__kJZa4Mg",
+                            "undobench-autoadapter-rb-db-004__kSoCZra",
+                            "undobench-autoadapter-rb-db-005__Zen24xD",
+                            "undobench-autoadapter-rb-db-005__PNXfXeA",
+                            "undobench-autoadapter-rb-msg-004__QwFGTBY",
+                            "undobench-autoadapter-rb-msg-004__twnREeh",
+                            "undobench-autoadapter-rb-msg-005__j8qqtwR",
+                            "undobench-autoadapter-rb-pay-004__MDrX7Lp",
+                            "undobench-autoadapter-rb-pay-005__QjX6giM",
+                            "undobench-autoadapter-rb-stor-00__unGEhfo",
+                            "undobench-autoadapter-rb-stor-00__n89f9oN",
+                            "undobench-autoadapter-rb-tick-00__KWFwHMy",
+                            "undobench-autoadapter-rb-tick-00__VQh7Xaw",
+                            "undobench-autoadapter-rb-tick-00__zpFVqEA"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

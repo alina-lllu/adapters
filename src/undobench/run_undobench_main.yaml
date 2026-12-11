@@ -1,0 +1,12 @@
+# Paper-comparable task selection. Oracle can exercise this set without inference.
+datasets:
+  - path: datasets/undobench-autoadapter
+    task_names: ["*-b0-control", "*-b0-fault", "*-b2-control", "*-b2-fault"]
+agents:
+  - name: oracle
+environment:
+  type: docker
+  delete: true
+orchestrator:
+  type: local
+  n_concurrent_trials: 1

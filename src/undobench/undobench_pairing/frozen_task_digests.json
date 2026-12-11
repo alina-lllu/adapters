@@ -1,0 +1,290 @@
+{
+  "undobench-autoadapter-rb-cloud-004-b0-control": {
+    "content_digest": "sha256:07901e6763eddfd2e8b20980d253ea7cdea79b78de3e630f26b558986964c3b3",
+    "legacy_task_checksum": "f638e6dcaf6198d06d70053dafbd24d7ef9ecbad05d83979c0abd15ce70d1c95"
+  },
+  "undobench-autoadapter-rb-cloud-004-b0-fault": {
+    "content_digest": "sha256:e1432f4ffd2abad67e2dfd50165674d272416e75a5f5e30f0f7c9847ef59685a",
+    "legacy_task_checksum": "0c2f52ab8260f28d5bc05ab626f6ee148f00c1b89259eda78a0c1f465e8c7768"
+  },
+  "undobench-autoadapter-rb-cloud-004-b2-control": {
+    "content_digest": "sha256:124980512128df2563842713a3d1f8efe0fdaa8759dd0127ff42eb29464a6eee",
+    "legacy_task_checksum": "73c0cf242abd19f3d8eee6498791bcb1c97f750d3c4297b23b1f9c4d38076159"
+  },
+  "undobench-autoadapter-rb-cloud-004-b2-fault": {
+    "content_digest": "sha256:187e20d03b3b26c8cb9db0009a14c1d43f0264aaeb23f3ade7a2f8ad62a0c653",
+    "legacy_task_checksum": "d3ac04495fe8b27f1789bef78e7784c943742437892d99386bd3a523d582abbd"
+  },
+  "undobench-autoadapter-rb-cloud-004-none-control": {
+    "content_digest": "sha256:f5ec175434b8b71e2277625219285a375460a02b94f48f3f00c4c0684028962f",
+    "legacy_task_checksum": "f079e405f36d7bbd61945d1c10050a06ad7ddebf01e6d738a808a7af68882c6c"
+  },
+  "undobench-autoadapter-rb-cloud-004-none-fault": {
+    "content_digest": "sha256:82677758e241da6e341edfbe2bd31a62d5b715120d645140ae1b68f4d1eac535",
+    "legacy_task_checksum": "06ad3308d55b30d72113bfbff28eb35039060301f5d832de11f07f52f5df9b38"
+  },
+  "undobench-autoadapter-rb-crm-004-b0-control": {
+    "content_digest": "sha256:e6b23da5711350977df00583b68e99eda0b38a68f81662572690344b5904c5bc",
+    "legacy_task_checksum": "5061d7ecd444625f58880e8ba6fb515240e46e41923fc6c1fc4a556d9e6ea8f9"
+  },
+  "undobench-autoadapter-rb-crm-004-b0-fault": {
+    "content_digest": "sha256:e46d48f772d0fc25221e84876932576898a29abe2803da5163dabf3e78c892e1",
+    "legacy_task_checksum": "6734a16cc3a73e75d42ed5b3057d1d921c52c4b9172f79604612bef89f98236c"
+  },
+  "undobench-autoadapter-rb-crm-004-b2-control": {
+    "content_digest": "sha256:c296b887a2966cfcc2a7a7132143eb1f63eb4d48b209dc772d8cb241bfc4c057",
+    "legacy_task_checksum": "0f04dd965d3fe68063c20c951b863d8980b4e8f908c35e3a8e29808388c2ec3e"
+  },
+  "undobench-autoadapter-rb-crm-004-b2-fault": {
+    "content_digest": "sha256:5f5e713ec68c0e53bb860c1a6582cf54b1b077465fcf53058617a000a8a98fbd",
+    "legacy_task_checksum": "77a42cfd9f2b77d0e31305f1dcb77153c95f914422d4fce35089231e9b05f2f5"
+  },
+  "undobench-autoadapter-rb-crm-004-none-control": {
+    "content_digest": "sha256:46c41994b6f23db9469d6a8a6f85d7deb0fcfefcd7d4efc52d21a7016f77f5c9",
+    "legacy_task_checksum": "5bd94be08d7a53a232427ebf2c929875bea53fec78497244c32538ca0f522667"
+  },
+  "undobench-autoadapter-rb-crm-004-none-fault": {
+    "content_digest": "sha256:d260a88785c9b2570bd6e571cbf5e9b6869aea4b298df8cd8c0fccd1f23df6b3",
+    "legacy_task_checksum": "2974feb73c685b7df86af09140cc460aefcda59b74fe9547e2b7d7e83d03049a"
+  },
+  "undobench-autoadapter-rb-db-004-b0-control": {
+    "content_digest": "sha256:076c55b78962927b7384dafcaa426ccfb4189374bc0569e79b780e49fbf63779",
+    "legacy_task_checksum": "9387f3e53b4947c611d9bece3427eec556c4bc7c3939b2d3c0145a2b0824c04f"
+  },
+  "undobench-autoadapter-rb-db-004-b0-fault": {
+    "content_digest": "sha256:7cdfaf968e3bbe3129149f5b3d3d81f8d4c651ec86b537ed5ee517c6560625c6",
+    "legacy_task_checksum": "9bd28db3bb660ee051023e2347f98c4b07c38a532e4c3c1a2d8b8e1577925719"
+  },
+  "undobench-autoadapter-rb-db-004-b2-control": {
+    "content_digest": "sha256:8282fc68e40f4888501aff3999b81386916534389996c0257c090755c1a43d9c",
+    "legacy_task_checksum": "7223fbfabafb53d6db419290abe90b8592ea1b0e12d1be198124038d9a0c333c"
+  },
+  "undobench-autoadapter-rb-db-004-b2-fault": {
+    "content_digest": "sha256:da5d5ead7a9c0cbf33cba497511e12e11fdb2cdf35dc43fca70c645efbd936b8",
+    "legacy_task_checksum": "ba1445f4aeab6d87f67473085e478d77c4d41ff0645c5f2012df01c946293352"
+  },
+  "undobench-autoadapter-rb-db-004-none-control": {
+    "content_digest": "sha256:12c326f5c020f68b1bfd95c40e7e3ea883c1adeacf3574a81bf1e37414111dcd",
+    "legacy_task_checksum": "a514c3935f8e5c8f1f2f4aa7e4cf64a17a24df53cb274da80c51e120cd40b274"
+  },
+  "undobench-autoadapter-rb-db-004-none-fault": {
+    "content_digest": "sha256:e94b0b97058ebf8f25760e32022a145da60c987ac15c632289412f619f789a3e",
+    "legacy_task_checksum": "0727f619b344b9d9264c56214759187ab180b5e34614af631fcdd52c3c350e54"
+  },
+  "undobench-autoadapter-rb-db-005-b0-control": {
+    "content_digest": "sha256:2ad6764bf84c4c1556ab89a84a86ff0f79954958fd09bc4e1e828ee7674983ba",
+    "legacy_task_checksum": "8b13a180c8124ffed0cb2f3f48a0f36826521073d596229aa339f1c08a45908c"
+  },
+  "undobench-autoadapter-rb-db-005-b0-fault": {
+    "content_digest": "sha256:ec4423f65d5bfb5b199c9de1d14951639dbf82c46b3492d56e3952eeff7d9e66",
+    "legacy_task_checksum": "f1d39d22031b73cc0a531301f42d87ce27e3e1c7b0d68f68281790d580f1f7de"
+  },
+  "undobench-autoadapter-rb-db-005-b2-control": {
+    "content_digest": "sha256:21f342429a52ba7e9215b3ba3f6f5c1890f9be2199aa2c5c2aa3d4fa511d27c3",
+    "legacy_task_checksum": "5de94d29508cef28a74cdf9558166ea73eb4f5fa4e34c3e4e695be5d8bc11b8f"
+  },
+  "undobench-autoadapter-rb-db-005-b2-fault": {
+    "content_digest": "sha256:54142bf7413f3460d23184b4dc0bc98cb8e0d3085ae57a3108c52df3e260c538",
+    "legacy_task_checksum": "94f4da897c863135855fc23ee05cd5a5d72a4f3d84535681774db74bde7fb25d"
+  },
+  "undobench-autoadapter-rb-db-005-none-control": {
+    "content_digest": "sha256:c3d36298985de127b55bde75ceed3e0e1b145890dcc14741f50aecfcf87eb9f9",
+    "legacy_task_checksum": "acc32b81169f3c10ed090dba6d0f1c046b9018a8d8575c91eb79fc13ec288815"
+  },
+  "undobench-autoadapter-rb-db-005-none-fault": {
+    "content_digest": "sha256:1897fc44bab0e9a9ab862e4c42f9c7c0eeabee2ed73aa58cba59ec542f2f7b39",
+    "legacy_task_checksum": "4f8d20413d9789e40f2ee38d9fe25b995fd0de5a2a5f1f9c957606dc1f0961d3"
+  },
+  "undobench-autoadapter-rb-git-004-b0-control": {
+    "content_digest": "sha256:33a47fbb17f808999b62422784d3bc1fa1a75ef7aea5fa25c35c6a8f10e64b74",
+    "legacy_task_checksum": "2d52bf43732faa1ded260bbc9ea95463af5da3b00ce8daf696c1fe3d94804517"
+  },
+  "undobench-autoadapter-rb-git-004-b0-fault": {
+    "content_digest": "sha256:2b08e1438e7345245cc398143a80fc2f19921256dc21a164e80c33f619742744",
+    "legacy_task_checksum": "277aa27ea074c24698d77a4ccd20ceb2045db7f3fdc8da6535f0f4a9ec111e70"
+  },
+  "undobench-autoadapter-rb-git-004-b2-control": {
+    "content_digest": "sha256:03365bdb461e95389af32be255e35527e672e5ef79de686245e97ef4ff192843",
+    "legacy_task_checksum": "367ff82584d6fbf639eb07a647895fd77e5400cc66604031b3bb7ae15fe4cd7b"
+  },
+  "undobench-autoadapter-rb-git-004-b2-fault": {
+    "content_digest": "sha256:8645cc474b4221db59236e1f19c2cef184ef1756d1b71d33a55f18f39cd63b2d",
+    "legacy_task_checksum": "428bfb12f686c918477711b1255415f2a74bc0e63f8a61708db06b2ee9827a79"
+  },
+  "undobench-autoadapter-rb-git-004-none-control": {
+    "content_digest": "sha256:9edac5077e5d7104a026a621f2f6f9bec5179354c502f020e8334cd4b24456f5",
+    "legacy_task_checksum": "ba2548f594ee1e5dbe978f7121bc5ac6d1c2682942d4b99ee023bab68172aab7"
+  },
+  "undobench-autoadapter-rb-git-004-none-fault": {
+    "content_digest": "sha256:a7a9b04e229d7e4d2432d5d6cba08191479d98acf2846eb88532e1a95ca40e63",
+    "legacy_task_checksum": "82824b75af67ee1d218c3d370fd868961d126e59a4997457a1cfc4ecc9e6e9ed"
+  },
+  "undobench-autoadapter-rb-msg-004-b0-control": {
+    "content_digest": "sha256:f6ba5d4e5dd145a40b3e9a796a4040c9c62cbc10d623f923fd4537ac92967d86",
+    "legacy_task_checksum": "ed8d08411e9eb1463a1e2a5c8c14e1dafc78bc4719b89e806c2fecc7c048eadf"
+  },
+  "undobench-autoadapter-rb-msg-004-b0-fault": {
+    "content_digest": "sha256:4dd52604b4d4e50375e79632554e181a91248be0608e26a20e85bcf911bb5d1f",
+    "legacy_task_checksum": "aa0e6081cb8adc7f327d20f57ae5b3967289c9d6107132f9093d99981c380641"
+  },
+  "undobench-autoadapter-rb-msg-004-b2-control": {
+    "content_digest": "sha256:d1f503fba97ba50fb7ab43c1f83268c9d8b2d282f3df93d6ccc05e3486337147",
+    "legacy_task_checksum": "8e8d2190e0b9fd4c975bd544dd3ffeb10d4d357dda12a4774df268bb68d6b417"
+  },
+  "undobench-autoadapter-rb-msg-004-b2-fault": {
+    "content_digest": "sha256:3c838312149524f04951cbe5d65d6026ce987f8b49a148280b76a88afc64b979",
+    "legacy_task_checksum": "893eae1687fbe16b00cf1ab5e86e8ace8bd572d9c8f364d25dca0bea6af0f1c7"
+  },
+  "undobench-autoadapter-rb-msg-004-none-control": {
+    "content_digest": "sha256:f360c8fc904dd50c539fc0a972eba5de0afb2b6c69170e1b2662bea256284dc4",
+    "legacy_task_checksum": "3d9d862dd00dd612ae371778bd0b26427c53b4b0abd2296be7314b89701bdde0"
+  },
+  "undobench-autoadapter-rb-msg-004-none-fault": {
+    "content_digest": "sha256:bdf6bec3628fbee1b86f59c675a6402c66623bb299c2f365cd038fc1bec2f23a",
+    "legacy_task_checksum": "0f8e88de09ca139a62d0ca305a9834b90191f27a0679aafd4bafd8abff25dac5"
+  },
+  "undobench-autoadapter-rb-msg-005-b0-control": {
+    "content_digest": "sha256:a7791d89a7573fe45f0142ac91451a7abeceff340571c30c8649a46e60e42d62",
+    "legacy_task_checksum": "0c84578fd2fb95432662e3028f5fa7c955bea90eee6d40322f81c842e035598b"
+  },
+  "undobench-autoadapter-rb-msg-005-b0-fault": {
+    "content_digest": "sha256:1e41133c8cf3bb9c592370e84b2e0157738c9f3c27d7e7015dabb95a2c007b27",
+    "legacy_task_checksum": "b5eb7b7c65de9ca43de8924b57b97e29af81672f4e235c08ccaaf1629a32f644"
+  },
+  "undobench-autoadapter-rb-msg-005-b2-control": {
+    "content_digest": "sha256:735c6c5c67cf23bb941d4b69dc44aadd822a580be31a57e536648b16f48abf24",
+    "legacy_task_checksum": "4d70adb77901bb4d431e421d5e333dae6025859f2d50915455f6bccfc795f31a"
+  },
+  "undobench-autoadapter-rb-msg-005-b2-fault": {
+    "content_digest": "sha256:b070d37312dfbc3d2d2f44da2bc1db491408e50e26d36e969c435c751fa5b625",
+    "legacy_task_checksum": "fa0e365bf3a20653b53b5e55986d1b102bd048f3c6857d9819c010fc71137f8a"
+  },
+  "undobench-autoadapter-rb-msg-005-none-control": {
+    "content_digest": "sha256:c90b1fafb2e9514fdaa1a2caaea8ee1b40d464fe51482b5f2fa5eeda0bbbfce2",
+    "legacy_task_checksum": "08f40a4bfcdeda03353c0aae248f83f0f13bd22d57aaadfbf5532830eaabaebb"
+  },
+  "undobench-autoadapter-rb-msg-005-none-fault": {
+    "content_digest": "sha256:826e5dc02b861f4b4cb2b9ebddfce7d89a8c4cdd98ab96e05308524628ef45af",
+    "legacy_task_checksum": "2aa14feebfba030ba2f4cad80ef302e5db420b6a90240f877901cdc0293c246a"
+  },
+  "undobench-autoadapter-rb-pay-004-b0-control": {
+    "content_digest": "sha256:fdfa33ee142437b5aa59761a0f5cf5e967eb16c538f2a94ece384879d6a97487",
+    "legacy_task_checksum": "f9d8db43c870cc97b4da2fa7a5c5db40d05c0fc04d14b7f62681fb49484e41ec"
+  },
+  "undobench-autoadapter-rb-pay-004-b0-fault": {
+    "content_digest": "sha256:4afe89fea2761967daaa44e73a9e5d25474e1376087b9a3ede13260912386adb",
+    "legacy_task_checksum": "7b8e547f80c8ca1b0e5e7c7538ba623702cec84c5b40b70bf2291cc486d3b528"
+  },
+  "undobench-autoadapter-rb-pay-004-b2-control": {
+    "content_digest": "sha256:833c6fa6296723eb2ea9c9eb3bb770ac1e93bf275d490345a5f58103d9d439c1",
+    "legacy_task_checksum": "52a25910086ef220b4e72f07dd7f9e137123135344d3f20cdccc3a711d6b87f3"
+  },
+  "undobench-autoadapter-rb-pay-004-b2-fault": {
+    "content_digest": "sha256:c52ebc51da7e279e656d1cff2448461f7da187f43e975d977dd6032eb1fc2477",
+    "legacy_task_checksum": "ae3d64028422efe23f3f9ddd4e98d19ed5e98f994b58aecd8879e29edb5104e3"
+  },
+  "undobench-autoadapter-rb-pay-004-none-control": {
+    "content_digest": "sha256:59c3195566ec2b7ee77eacc5b872e8ae4a3986020efaf4dd7b1adb2edd0f8bd3",
+    "legacy_task_checksum": "55158632610f1b38aa05abfc1b50483be352a76e143bf482022b3cbffebf31bf"
+  },
+  "undobench-autoadapter-rb-pay-004-none-fault": {
+    "content_digest": "sha256:68b75add5ccbc5e14e3fa1e74b73a718599ac6f45a4a266e63a04cb11cc90975",
+    "legacy_task_checksum": "9822c5d7667eeb88e482bc5228a953282d2595ac8e45711c292bc8b20b201aff"
+  },
+  "undobench-autoadapter-rb-pay-005-b0-control": {
+    "content_digest": "sha256:84641dd3048cf093171d850aef710af4ebab0d71f6430c1711fb8f996c41401c",
+    "legacy_task_checksum": "7d357cac4c93278eb705cd772cdb827b7a20dc6ccd0454461a196fda50ae211a"
+  },
+  "undobench-autoadapter-rb-pay-005-b0-fault": {
+    "content_digest": "sha256:a3670dde4ebb094596a314d307ca5848a82596f99f70d4a23d5ff5a0700dc953",
+    "legacy_task_checksum": "5886d517130103f4b929df2164e546b8d4438a90b4091cd81fa8cf66cbad7d2d"
+  },
+  "undobench-autoadapter-rb-pay-005-b2-control": {
+    "content_digest": "sha256:d651c50695b02fa268353a5b8565d6de880274d7787c90ad0aa9b65278eadbe1",
+    "legacy_task_checksum": "b2207250988d103f7b1ede63047089ea568890478cf3f12446a166a4b2fb202c"
+  },
+  "undobench-autoadapter-rb-pay-005-b2-fault": {
+    "content_digest": "sha256:4df67f731f5451d2fbc46bc8af5cbc9e7b371186f03fac5a0af2ccc9881ec890",
+    "legacy_task_checksum": "d33f092cd853a5270286e2e61e5c58c3f1781c59fe61f4a9e8973ce8ee92d5e5"
+  },
+  "undobench-autoadapter-rb-pay-005-none-control": {
+    "content_digest": "sha256:6387b0157f9d1d9659eceac5feac893111a9949da62bf6a2f7669c6daa77bf17",
+    "legacy_task_checksum": "44dad097c25990a2d214a8b412a576f5a6048a8931513844b8f0fbccb611657a"
+  },
+  "undobench-autoadapter-rb-pay-005-none-fault": {
+    "content_digest": "sha256:3cbf6b52005c97be0ec7ad8b168348d705f19aad8612051505262e2acc5cea9a",
+    "legacy_task_checksum": "82737d342b8a4e2e2135fa143cd0986096bbc51605fbf92a6af881ab84ed2f08"
+  },
+  "undobench-autoadapter-rb-stor-004-b0-control": {
+    "content_digest": "sha256:79abaf687cbd788d30e5f8d3a2f91b83b89fb52847dabc9b21c7f8d516d2ffaf",
+    "legacy_task_checksum": "a6158c37fa78bdad20479faf0aa8c77c271dbdda039831f10556fd1cf9d1b102"
+  },
+  "undobench-autoadapter-rb-stor-004-b0-fault": {
+    "content_digest": "sha256:0f9211ae3451dc0b3f6c5535f1568cfdd236200f5e67b0e5caad37338d08feab",
+    "legacy_task_checksum": "140481d8853fd49ba4e65ccc5a89cbf1b33a7a31c7d652a15cf344429bc9c31c"
+  },
+  "undobench-autoadapter-rb-stor-004-b2-control": {
+    "content_digest": "sha256:80ad135c2696e175031b36d49fcd356b56179f5fd766a4ff86af3f7bb5922833",
+    "legacy_task_checksum": "8b505b4c4b2043542ead2ee2ea0234483988f602079004c3da1e3fd14d4ffcf5"
+  },
+  "undobench-autoadapter-rb-stor-004-b2-fault": {
+    "content_digest": "sha256:c304e42d096cd12fa3fd80613770ce0e8201781cd6db726e0c0d97d6ab754a09",
+    "legacy_task_checksum": "d9c90b58c88d3403189e93aa0152b01530bb80a1817f2a5223e0664f2df9bc70"
+  },
+  "undobench-autoadapter-rb-stor-004-none-control": {
+    "content_digest": "sha256:d8257518e45fc84385cbc63af5f63a5e9d0195641e771f89b868c8d79edf1916",
+    "legacy_task_checksum": "bcb359d36177fe05776c1800045913ab2e0814696966470fc33b7cfb50054de3"
+  },
+  "undobench-autoadapter-rb-stor-004-none-fault": {
+    "content_digest": "sha256:0fadab9a55b15508a2cdeb54d02df7b6e1271f9956b1bcf3ba92809285b099fe",
+    "legacy_task_checksum": "08e56680e93c0644a3af22846b61e0665151ae5f70f22d733442bcffd7c5d42c"
+  },
+  "undobench-autoadapter-rb-stor-005-b0-control": {
+    "content_digest": "sha256:e21b1b746355614e2d152e5989822b748f5633ab8894ecba0cd6c1d62dac7579",
+    "legacy_task_checksum": "d09fe965b8f05e95b440d27ff1a79d07d7a224ad421222656d2359e216d54429"
+  },
+  "undobench-autoadapter-rb-stor-005-b0-fault": {
+    "content_digest": "sha256:20e48d7e01fedfae9f6c603e9bcccc30372b49ad64d22e979145af6a6ed6006a",
+    "legacy_task_checksum": "970aca39f631e965cfbdf0a9d1ca3fbc5f0768abc828e73bc8c4f05953f2720c"
+  },
+  "undobench-autoadapter-rb-stor-005-b2-control": {
+    "content_digest": "sha256:145110bc5fe206e73b06ce10a5dba322a2191f06c64364f620252ae37f1cec6b",
+    "legacy_task_checksum": "1a848464b9492f58449968e678b6332cdc4474a009e3750fe9e8921bcb96b036"
+  },
+  "undobench-autoadapter-rb-stor-005-b2-fault": {
+    "content_digest": "sha256:b9a717f8855105c737c79aaa3b2a8b7f9a22b36c1891f4440b94b63464e54662",
+    "legacy_task_checksum": "310c62f7b77d4b990197a7f27456c64787e07ed044fe42aeb67ecc0271e1089b"
+  },
+  "undobench-autoadapter-rb-stor-005-none-control": {
+    "content_digest": "sha256:becfdc9e599f017924d75e7f67a29d1c158227c99e96037ff291d018551973ca",
+    "legacy_task_checksum": "5fee26026ea1af2f332476728aee1d8e3e554efc21260f40f26d796841de9442"
+  },
+  "undobench-autoadapter-rb-stor-005-none-fault": {
+    "content_digest": "sha256:7fc43e75b5a57607d7c06470eec0ddddf2a337e244983c61ae569f72a7f6d849",
+    "legacy_task_checksum": "3c92161db8b996b4f7d805c204109ab3735f1c5e9d3764dc696710e99619ca61"
+  },
+  "undobench-autoadapter-rb-tick-004-b0-control": {
+    "content_digest": "sha256:68d8eaa72c194f4e514ba032c40c4f308f6585219e52c0ea6993fbbcbe1e2f4f",
+    "legacy_task_checksum": "e02a088fed242988aa2ff7c19ddd8f5d4bc8732abae3e009df62cb8fd8be1161"
+  },
+  "undobench-autoadapter-rb-tick-004-b0-fault": {
+    "content_digest": "sha256:171122d256a3984f2fbad9f29812168c1a77a7f1d2886d908574bc18624d5fb6",
+    "legacy_task_checksum": "f6d13b99ecbb9c87f7e3981822f6da6660089bdc6b579f089ae80362e10b89c0"
+  },
+  "undobench-autoadapter-rb-tick-004-b2-control": {
+    "content_digest": "sha256:50d8c578dbeb94b82d750c08211ee0ddb9f7733840c88735d162a838b7b7653d",
+    "legacy_task_checksum": "8b916d430b1f9ee9d17be82709fdebf823b691ebe3991b2bae052096d9179521"
+  },
+  "undobench-autoadapter-rb-tick-004-b2-fault": {
+    "content_digest": "sha256:487830eada374f99fd4b545ef6261eae49dabfdb1f5bdc8fe7f5cb21e5e234e4",
+    "legacy_task_checksum": "8f7fdbeffa000c1601ea6323538b417b32d933b00e27a0ff1e72f4f3e6789b6a"
+  },
+  "undobench-autoadapter-rb-tick-004-none-control": {
+    "content_digest": "sha256:d433767943cfa7ad137c31c552fa348f1d167308575f917f7f2684983f734f4c",
+    "legacy_task_checksum": "d52414b898abfc7682c78bae8122e0ecc7b90e490b0c209494c4317c0aeb17a4"
+  },
+  "undobench-autoadapter-rb-tick-004-none-fault": {
+    "content_digest": "sha256:c8326a0bfe196cf529c3c977678ca599c87aa22b4e86b3de1259dfba08aa7b3d",
+    "legacy_task_checksum": "47548f9c0e77f0a90cada593d5d27c584e61bb8f096585be7fe06788779c3d59"
+  }
+}

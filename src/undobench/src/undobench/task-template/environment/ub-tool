@@ -1,0 +1,40 @@
+#!/usr/local/bin/python
+"""Agent-facing UndoBench V4 client. Only the public socket is used."""
+import argparse
+import json
+import os
+import socket
+import uuid
+
+def request(message, path):
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
+        conn.settimeout(30)
+        conn.connect(str(path))
+        conn.sendall((json.dumps(message) + "\n").encode())
+        with conn.makefile("rb") as stream:
+            reply = stream.readline(32 * 1024 * 1024 + 1)
+    if not reply.endswith(b"\n"):
+        raise RuntimeError("Incomplete UndoBench service response")
+    result = json.loads(reply)
+    if "error" in result:
+        raise RuntimeError(result["error"])
+    return result["data"]
+
+def main():
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="op", required=True)
+    sub.add_parser("describe")
+    caller = sub.add_parser("call")
+    caller.add_argument("name")
+    caller.add_argument("arguments", type=json.loads)
+    caller.add_argument("--request-id")
+    args = parser.parse_args()
+    packet = {"op": args.op}
+    if args.op == "call":
+        if not isinstance(args.arguments, dict):
+            parser.error("tool arguments must be a JSON object")
+        packet.update(name=args.name, arguments=args.arguments, request_id=args.request_id or uuid.uuid4().hex)
+    print(json.dumps(request(packet, os.getenv("UB_PUBLIC_SOCKET", "/run/undobench/public.sock")), ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()

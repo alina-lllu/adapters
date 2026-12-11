@@ -1,74 +1,47 @@
-"""Generate Harbor tasks for UndoBench.
-
-Constructs the adapter defined in adapter.py and calls run() to write the tasks to
-the output directory.
-"""
-
+"""UndoBench dataset generator."""
 import argparse
-import sys
+import os
 from pathlib import Path
+from ._generator import NAME, SPLITS, dump
+from .adapter import UndoBenchAdapter
 
-from .adapter import RECOVERY_METHODS, UndoBenchAdapter
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--source",type=Path,default=os.environ.get("UNDOBENCH_SOURCE"), help="Pinned author checkout (or set UNDOBENCH_SOURCE).")
+    p.add_argument("--output-dir",type=Path,default=Path("../../datasets")/NAME)
+    p.add_argument("--limit",type=int)
+    p.add_argument("--overwrite",action="store_true")
+    p.add_argument("--task-ids",nargs="+",default=[],help="Workflow IDs or exact generated IDs (space or comma separated).")
+    p.add_argument("--split",choices=list(SPLITS),default="full")
+    p.add_argument("--organization",default=NAME)
+    p.add_argument("--manifest",type=Path,help="Optional JSON manifest output outside the dataset directory")
+    args=p.parse_args()
+    if args.source is None:
+        p.error("Supply --source or set UNDOBENCH_SOURCE to the pinned author checkout")
+    ids=[i for token in args.task_ids for i in token.split(",") if i]
+    rows=UndoBenchAdapter(args.source,args.output_dir,args.split,ids,args.limit,args.overwrite,args.organization).run()
+    if args.manifest:
+        args.manifest.parent.mkdir(parents=True,exist_ok=True)
+        dump(args.manifest,rows)
+    print(f"Generated {len(rows)} condition tasks in {args.output_dir.resolve()}")
 
-# Default output dir: <repo>/datasets/undobench
-DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[4] / "datasets" / "undobench"
+def register_dataset(output, organization, rows):
+    from harbor.models.dataset.manifest import DatasetInfo, DatasetManifest, DatasetTaskRef
+    from harbor.models.task.task import Task
+    from harbor.publisher.packager import Packager
+    refs=[]
+    for row in rows:
+        path=Path(output)/row["name"].split("/",1)[1]
+        task=Task(path)
+        if task.name!=row["name"]:
+            raise ValueError(f"Generated task name mismatch for {path}")
+        digest,_=Packager.compute_content_hash(path)
+        refs.append(DatasetTaskRef(name=task.name,digest=f"sha256:{digest}"))
+    meta=DatasetInfo(name=f"{organization}/{NAME}",
+        description="Frozen UndoBench v1.0.1 TEST workflows with B0, B2 and an unwrapped supplement.",
+        authors=[{"name":x} for x in ("Dolly Sah","Tanmay Sah","Harshul Jain","Tanya Sah")])
+    manifest=DatasetManifest(dataset=meta,tasks=refs)
+    (Path(output)/"dataset.toml").write_text(manifest.to_toml())
 
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        default=DEFAULT_OUTPUT_DIR,
-        help="Directory to write generated tasks",
-    )
-    parser.add_argument(
-        "--limit",
-        type=int,
-        default=None,
-        help="Generate only the first N tasks",
-    )
-    parser.add_argument(
-        "--overwrite",
-        action="store_true",
-        help="Overwrite existing tasks",
-    )
-    parser.add_argument(
-        "--task-ids",
-        nargs="+",
-        default=None,
-        help="Only generate these tasks: generated names (rb-pay-004-b0-fault) or original IDs (RB-PAY-004)",
-    )
-    parser.add_argument(
-        "--methods",
-        nargs="+",
-        choices=list(RECOVERY_METHODS),
-        default=None,
-        help="Recovery methods to generate (default: none b0 b2)",
-    )
-    parser.add_argument(
-        "--source-dir",
-        type=Path,
-        default=None,
-        help="Local checkout of the original at the pinned commit (default: download it)",
-    )
-    args = parser.parse_args()
-
-    adapter = UndoBenchAdapter(
-        args.output_dir,
-        overwrite=args.overwrite,
-        limit=args.limit,
-        task_ids=args.task_ids,
-        methods=args.methods,
-        source_dir=args.source_dir,
-    )
-
-    try:
-        adapter.run()
-    except Exception as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        sys.exit(1)
-
-
-if __name__ == "__main__":
+if __name__=="__main__":
     main()

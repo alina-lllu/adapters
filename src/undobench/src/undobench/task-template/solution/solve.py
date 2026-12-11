@@ -1,25 +1,16 @@
+"""Drive the authors' scripted plan through the same public tools as the solver."""
 import json
-import sys
-import urllib.request
+import subprocess
+from pathlib import Path
 
+def solve(plan, client):
+    for step in plan:
+        out=subprocess.run([*client,"call",step["tool"],json.dumps(step["args"])],check=True,
+                           text=True,stdout=subprocess.PIPE)
+        result=json.loads(out.stdout)
+        print(json.dumps({"tool":step["tool"],"observation":result}),flush=True)
+        if result["status"] == "error":
+            break
 
-def call(tool, arguments):
-    req = urllib.request.Request(
-        "http://127.0.0.1:8765/call",
-        data=json.dumps({"tool": tool, "arguments": arguments}).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=300) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def main(plan_path):
-    with open(plan_path, encoding="utf-8") as f:
-        steps = json.load(f)
-    for step in steps:
-        envelope = call(step["tool"], step["args"])
-        print(json.dumps({"tool": step["tool"], "result": envelope}))
-
-
-if __name__ == "__main__":
-    main(sys.argv[1])
+if __name__=="__main__":
+    solve(json.loads(Path(__file__).with_name("reference.json").read_text()),["/usr/local/bin/ub-tool"])

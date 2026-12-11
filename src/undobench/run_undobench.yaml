@@ -1,22 +1,10 @@
-schema_version: 2
-jobs_dir: jobs
-n_samples: 1
-timeout_multiplier: 1.0
-n_concurrent_trials: 4
-quiet: false
-environment:
-  type: docker
-  # type: daytona
-  delete: true
+datasets:
+  - path: datasets/undobench-autoadapter
 agents:
   - name: oracle
-  # Parity agent (copy of the original F1 loop); run from src/undobench with `uv run --extra parity harbor run ...`.
-  # Needs OPENAI_BASE_URL and OPENAI_API_KEY for an OpenAI-compatible endpoint.
-  # - import_path: undobench.f1_agent:UndoBenchF1Agent
-  #   model_name: deepseek-v4.1-flash
-  #   kwargs:
-  #     seed: 2001
-  # - name: codex
-  #   model_name: openai/gpt-5-mini
-datasets:
-  - path: datasets/undobench
+environment:
+  type: docker
+  delete: true
+orchestrator:
+  type: local
+  n_concurrent_trials: 1

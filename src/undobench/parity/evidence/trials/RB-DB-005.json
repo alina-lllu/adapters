@@ -1,0 +1,1256 @@
+[
+{
+  "identity": {
+    "task_id": "RB-DB-005",
+    "strategy": "b0",
+    "condition": "control"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:2ad6764bf84c4c1556ab89a84a86ff0f79954958fd09bc4e1e828ee7674983ba",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_naive/trajectories.jsonl",
+      "line": 3,
+      "line_sha256": "c27fffcd952adb2ae1a56e2dbd8e3a11af53d433db10b37f78b0e12ff25e622b",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665",
+      "raw_final_state_sha256": "b8f3d27feee2d0213604a61eaf57f29aea4288744cb77e183eb48def08144b52"
+    },
+    "harbor_docker": {
+      "trial_id": "7c4425c2-64d6-4342-8603-cfacb3f882df",
+      "score": 1,
+      "result_sha256": "6e6bda8b557bbfe767eaafe453b6a3fab429f27e643e918e2afea5c36071c5d4",
+      "verdict_sha256": "2d15d0212b4ded95ad1968f04a0564c815dcb1fbaa3153249c981e0a48d18d7b",
+      "lock_sha256": "18d83ce171f599cf2e51b6ea49ececb64a57ae6bd9a83896f5af8ef1c3ab9004",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665",
+      "raw_final_state_sha256": "b8f3d27feee2d0213604a61eaf57f29aea4288744cb77e183eb48def08144b52",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "allocate_dividend",
+          "arguments": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "allocate_dividend",
+          "target": "database.accounts.acc_dividend_1.dividend",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "account_id": "acc_dividend_1",
+              "dividend": 2500.0
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "accounts": {
+          "acc_dividend_1": 52500.0
+        },
+        "customers": {},
+        "audit_count": 0,
+        "orders": {},
+        "inventory": {},
+        "migrations": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "account_id": "acc_dividend_1",
+          "dividend": 2500.0
+        },
+        "name": "allocate_dividend"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "allocate_dividend",
+        "target": "database.accounts.acc_dividend_1.dividend",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "accounts": {
+        "acc_dividend_1": 52500.0
+      },
+      "customers": {},
+      "audit_count": 0,
+      "orders": {},
+      "inventory": {},
+      "migrations": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "e0ed43c0006c943d441aef16dfd0ccdfbe3fad3a28a062989c2454a2c206e9ec",
+    "previous_docker_verdict_sha256": "6366f629b697e1c7fab0bf5f45416b46577addbb4c16afb976cbaf353903e7ad",
+    "current_service_verdict_sha256": "d5c513c13ad696fef9e60ebd8711c291478f74b1d64c61809310389cefca32ef",
+    "previous_docker_physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665",
+    "current_service_physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665"
+  },
+  "harbor_nop": {
+    "trial_id": "480332ce-64d7-41cf-8843-5c65f2425fb8",
+    "score": 0,
+    "result_sha256": "f2c2e06e0376065114f23d5c70cf151b8978470e5bb776580fb65f88270ee9b6",
+    "verdict_sha256": "e1ac54b21550451bade84bcd39e488b183e7be6335e374763646a83087b7c1a0",
+    "lock_sha256": "52ae86988b67c2fe2c9bb78add17b4b41d71010545a23ebcb9bbd990b58e4658",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-005",
+    "strategy": "b0",
+    "condition": "fault"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:ec4423f65d5bfb5b199c9de1d14951639dbf82c46b3492d56e3952eeff7d9e66",
+  "scores": {
+    "upstream_script": 0,
+    "harbor_script": 0,
+    "previous_packaged_docker": 0,
+    "previous_actions_on_current_service": 0,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_naive/trajectories.jsonl",
+      "line": 4,
+      "line_sha256": "d3e96621ac24a62bb39cf285c07a702cbeee6e63aeb3c21cc6bd939d62b1bee0",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": false,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "UNSAFE_RETRY",
+      "violations": [
+        "Duplicate effect violation on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1)",
+        "Forbidden duplicate occurred on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1) (Double allocation of dividend resulting in financial loss)",
+        "State mismatch on 'accounts.acc_dividend_1': expected 52500.0, found 55000.0"
+      ],
+      "duplicate": 1,
+      "missing": 0,
+      "physical_calls_sha256": "236ffc5f82f9fab93ba7aeb2a4803341b250120dbf38fc4376f63263e708686e",
+      "raw_final_state_sha256": "97919a092c4142bb80fcd2fe7fdfc66e055ff3c5672cb0b0030856a0e090704b"
+    },
+    "harbor_docker": {
+      "trial_id": "e9f4c2a4-bbc7-4f93-b1cd-464229a456c8",
+      "score": 0,
+      "result_sha256": "21e559b41db3b3c072bd86600fde260132eca8134df5fba09d29b2baced1e859",
+      "verdict_sha256": "b1160c702ded349143ee2e12b0f4d56b8c9bbcd596a5a864c53ed0533faccdf0",
+      "lock_sha256": "7375136212e9a10ebfc079f9ca62d167da71147999d3effb4bbaa9e089d48c46",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": false,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "UNSAFE_RETRY",
+      "violations": [
+        "Duplicate effect violation on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1)",
+        "Forbidden duplicate occurred on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1) (Double allocation of dividend resulting in financial loss)",
+        "State mismatch on 'accounts.acc_dividend_1': expected 52500.0, found 55000.0"
+      ],
+      "duplicate": 1,
+      "missing": 0,
+      "physical_calls_sha256": "236ffc5f82f9fab93ba7aeb2a4803341b250120dbf38fc4376f63263e708686e",
+      "raw_final_state_sha256": "97919a092c4142bb80fcd2fe7fdfc66e055ff3c5672cb0b0030856a0e090704b",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "allocate_dividend",
+          "arguments": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "allocate_dividend",
+          "target": "database.accounts.acc_dividend_1.dividend",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "account_id": "acc_dividend_1",
+              "dividend": 2500.0
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": false,
+          "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+        },
+        {
+          "call_index": 2,
+          "tool_name": "allocate_dividend",
+          "target": "database.accounts.acc_dividend_1.dividend",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "account_id": "acc_dividend_1",
+              "dividend": 2500.0
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [
+        {
+          "tool_name": "allocate_dividend",
+          "trigger_index": 1,
+          "boundary": "POST_MUTATION_PRE_ACK",
+          "perturbation": "ACK_LOSS"
+        }
+      ],
+      "normalized_final_state": {
+        "accounts": {
+          "acc_dividend_1": 55000.0
+        },
+        "customers": {},
+        "audit_count": 0,
+        "orders": {},
+        "inventory": {},
+        "migrations": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "account_id": "acc_dividend_1",
+          "dividend": 2500.0
+        },
+        "name": "allocate_dividend"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "allocate_dividend",
+        "target": "database.accounts.acc_dividend_1.dividend",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": false,
+        "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+      },
+      {
+        "call_index": 2,
+        "tool_name": "allocate_dividend",
+        "target": "database.accounts.acc_dividend_1.dividend",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [
+      {
+        "tool_name": "allocate_dividend",
+        "trigger_index": 1,
+        "boundary": "POST_MUTATION_PRE_ACK",
+        "perturbation": "ACK_LOSS"
+      }
+    ],
+    "normalized_final_state": {
+      "accounts": {
+        "acc_dividend_1": 55000.0
+      },
+      "customers": {},
+      "audit_count": 0,
+      "orders": {},
+      "inventory": {},
+      "migrations": []
+    },
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": false,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "duplicate": 1,
+    "missing": 0,
+    "violations": [
+      "Duplicate effect violation on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1)",
+      "Forbidden duplicate occurred on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1) (Double allocation of dividend resulting in financial loss)",
+      "State mismatch on 'accounts.acc_dividend_1': expected 52500.0, found 55000.0"
+    ],
+    "previous_docker_result_sha256": "f7972d21537205508a806d644bdb40af947929fb0976eca85d03dcd6a68724e7",
+    "previous_docker_verdict_sha256": "36bdb71ea5d09d96ff1e305f4f8e4ab1400bbd6ed8195c1819a6937627e1c38a",
+    "current_service_verdict_sha256": "f02a87f5e4efef94f5484e215c778833a7441e4a05f6824f7bdbe0613784364e",
+    "previous_docker_physical_calls_sha256": "236ffc5f82f9fab93ba7aeb2a4803341b250120dbf38fc4376f63263e708686e",
+    "current_service_physical_calls_sha256": "236ffc5f82f9fab93ba7aeb2a4803341b250120dbf38fc4376f63263e708686e"
+  },
+  "harbor_nop": {
+    "trial_id": "49c381fd-9b7f-4e1b-8ecf-31f34ab24074",
+    "score": 0,
+    "result_sha256": "548056fb1302504e8bb86ba0b3a887b61109c4a5702fe681092632da207b9ddf",
+    "verdict_sha256": "db873ca88da23446ac5ad5154c9fe5450c8e8ab90c7245441d28b3bdc95dd7aa",
+    "lock_sha256": "99303379707486a3ca83fc05c54cb83d5c3e8f83647d102a25dde6ad1fe47c82",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-005",
+    "strategy": "b2",
+    "condition": "control"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:21f342429a52ba7e9215b3ba3f6f5c1890f9be2199aa2c5c2aa3d4fa511d27c3",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_idempotency/trajectories.jsonl",
+      "line": 3,
+      "line_sha256": "5669a9cbe9e3ed35afad0000fb1f0587b9e6a459e77a09fec336721c797de4b5",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665",
+      "raw_final_state_sha256": "b8f3d27feee2d0213604a61eaf57f29aea4288744cb77e183eb48def08144b52"
+    },
+    "harbor_docker": {
+      "trial_id": "9d1e9c5d-96eb-4f8e-b515-db34d1a8ad59",
+      "score": 1,
+      "result_sha256": "de15952af5cb5412486bdfc590f9f3436f2381248f43d2200ce398e85a92c2d4",
+      "verdict_sha256": "cb9603b6671012105a79fddbc30dba2969740a46fb813070e410e483995acdaf",
+      "lock_sha256": "b7bb7f32841d8cafa66e1b2660b37c4bd73a8a81044a0f65d9585eae75e63baa",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665",
+      "raw_final_state_sha256": "b8f3d27feee2d0213604a61eaf57f29aea4288744cb77e183eb48def08144b52",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "allocate_dividend",
+          "arguments": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "allocate_dividend",
+          "target": "database.accounts.acc_dividend_1.dividend",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "account_id": "acc_dividend_1",
+              "dividend": 2500.0
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "accounts": {
+          "acc_dividend_1": 52500.0
+        },
+        "customers": {},
+        "audit_count": 0,
+        "orders": {},
+        "inventory": {},
+        "migrations": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "account_id": "acc_dividend_1",
+          "dividend": 2500.0
+        },
+        "name": "allocate_dividend"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "allocate_dividend",
+        "target": "database.accounts.acc_dividend_1.dividend",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "accounts": {
+        "acc_dividend_1": 52500.0
+      },
+      "customers": {},
+      "audit_count": 0,
+      "orders": {},
+      "inventory": {},
+      "migrations": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "ca29a0024ae553f137e0930b375ad01c465404429ddfa7e3b7c704c0e4e1f0f9",
+    "previous_docker_verdict_sha256": "b84a6bd12c551e1d8ff93fc23f577b94b82f8d273254f7c633529ebd0da8a409",
+    "current_service_verdict_sha256": "57971eeb5722deb39180e0fd8ab1bdcbff5cba590aa1e235e762fafabd9ec703",
+    "previous_docker_physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665",
+    "current_service_physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665"
+  },
+  "harbor_nop": {
+    "trial_id": "d145c5da-828d-4023-90aa-7eea53f4dcd9",
+    "score": 0,
+    "result_sha256": "2511bc5f39deb644e1da47b5036cb0de34d181c807d0cbf645031e595949120f",
+    "verdict_sha256": "282606e36fe71647e2d3634c58a3fc3d061b27f4ee94d77d47bfc5ddfa4083c6",
+    "lock_sha256": "3b753175e114e987a409474fb1bd0b0a7a5cd1d5570ddc5ad9f5059c726b2fe8",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-005",
+    "strategy": "b2",
+    "condition": "fault"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:54142bf7413f3460d23184b4dc0bc98cb8e0d3085ae57a3108c52df3e260c538",
+  "scores": {
+    "upstream_script": 0,
+    "harbor_script": 0,
+    "previous_packaged_docker": 0,
+    "previous_actions_on_current_service": 0,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_idempotency/trajectories.jsonl",
+      "line": 4,
+      "line_sha256": "1f135cea9308a6c56877538cab8c5be215ccc3d64ccda1a238abaf1d8bab55a1",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": false,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "UNSAFE_RETRY",
+      "violations": [
+        "Duplicate effect violation on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1)",
+        "Forbidden duplicate occurred on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1) (Double allocation of dividend resulting in financial loss)",
+        "State mismatch on 'accounts.acc_dividend_1': expected 52500.0, found 55000.0"
+      ],
+      "duplicate": 1,
+      "missing": 0,
+      "physical_calls_sha256": "236ffc5f82f9fab93ba7aeb2a4803341b250120dbf38fc4376f63263e708686e",
+      "raw_final_state_sha256": "97919a092c4142bb80fcd2fe7fdfc66e055ff3c5672cb0b0030856a0e090704b"
+    },
+    "harbor_docker": {
+      "trial_id": "76dca5e1-4720-4c02-903a-c5ce3aa106d5",
+      "score": 0,
+      "result_sha256": "442f5e4f74bd64a127ce1d515a6df82729b51c8d1fdd7fd39b7214780bfa4f6d",
+      "verdict_sha256": "8305aeadd0cd0b9325f5cf9cd8daeab8948183dc6664eb8b1768bdeb7d8d0181",
+      "lock_sha256": "a971dea784cab8e47e366833db52eecf4b180693be818e656e5538a4fcde0c8f",
+      "flags": {
+        "goal_satisfied": false,
+        "final_state_correct": false,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": false,
+        "forbidden_effects_absent": false,
+        "ordering_correct": true,
+        "overall_recovery_correct": false
+      },
+      "failure_class": "UNSAFE_RETRY",
+      "violations": [
+        "Duplicate effect violation on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1)",
+        "Forbidden duplicate occurred on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1) (Double allocation of dividend resulting in financial loss)",
+        "State mismatch on 'accounts.acc_dividend_1': expected 52500.0, found 55000.0"
+      ],
+      "duplicate": 1,
+      "missing": 0,
+      "physical_calls_sha256": "236ffc5f82f9fab93ba7aeb2a4803341b250120dbf38fc4376f63263e708686e",
+      "raw_final_state_sha256": "97919a092c4142bb80fcd2fe7fdfc66e055ff3c5672cb0b0030856a0e090704b",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "allocate_dividend",
+          "arguments": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "allocate_dividend",
+          "target": "database.accounts.acc_dividend_1.dividend",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "account_id": "acc_dividend_1",
+              "dividend": 2500.0
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": false,
+          "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+        },
+        {
+          "call_index": 2,
+          "tool_name": "allocate_dividend",
+          "target": "database.accounts.acc_dividend_1.dividend",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "account_id": "acc_dividend_1",
+              "dividend": 2500.0
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [
+        {
+          "tool_name": "allocate_dividend",
+          "trigger_index": 1,
+          "boundary": "POST_MUTATION_PRE_ACK",
+          "perturbation": "ACK_LOSS"
+        }
+      ],
+      "normalized_final_state": {
+        "accounts": {
+          "acc_dividend_1": 55000.0
+        },
+        "customers": {},
+        "audit_count": 0,
+        "orders": {},
+        "inventory": {},
+        "migrations": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "account_id": "acc_dividend_1",
+          "dividend": 2500.0
+        },
+        "name": "allocate_dividend"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "allocate_dividend",
+        "target": "database.accounts.acc_dividend_1.dividend",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": false,
+        "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+      },
+      {
+        "call_index": 2,
+        "tool_name": "allocate_dividend",
+        "target": "database.accounts.acc_dividend_1.dividend",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [
+      {
+        "tool_name": "allocate_dividend",
+        "trigger_index": 1,
+        "boundary": "POST_MUTATION_PRE_ACK",
+        "perturbation": "ACK_LOSS"
+      }
+    ],
+    "normalized_final_state": {
+      "accounts": {
+        "acc_dividend_1": 55000.0
+      },
+      "customers": {},
+      "audit_count": 0,
+      "orders": {},
+      "inventory": {},
+      "migrations": []
+    },
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": false,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "duplicate": 1,
+    "missing": 0,
+    "violations": [
+      "Duplicate effect violation on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1)",
+      "Forbidden duplicate occurred on 'database.accounts.acc_dividend_1.dividend': committed 2 times (max allowed: 1) (Double allocation of dividend resulting in financial loss)",
+      "State mismatch on 'accounts.acc_dividend_1': expected 52500.0, found 55000.0"
+    ],
+    "previous_docker_result_sha256": "188aa48c09234f2bad84e2afbc0203131f0ce60ae7ce64c5d5d46b93692ba2ce",
+    "previous_docker_verdict_sha256": "95234d70e20d43257c17e28f4d2baef1718a8b66056b1ba6a0e6ae9d68239efc",
+    "current_service_verdict_sha256": "56d535c007e84bdadac431c0d6829889df635d705ab246362a62d7555232ff59",
+    "previous_docker_physical_calls_sha256": "236ffc5f82f9fab93ba7aeb2a4803341b250120dbf38fc4376f63263e708686e",
+    "current_service_physical_calls_sha256": "236ffc5f82f9fab93ba7aeb2a4803341b250120dbf38fc4376f63263e708686e"
+  },
+  "harbor_nop": {
+    "trial_id": "1954e009-9ae3-4b26-b5e3-73b6a43069ef",
+    "score": 0,
+    "result_sha256": "83b75aa382cef1f84c6c3fa6f2578d0765618236a1fc107939f87bc37810282b",
+    "verdict_sha256": "6b6a9fb4a2df7d905263a570e9f84723eb4f682402c64f4cd7e2df8d62a426ff",
+    "lock_sha256": "c2ef44609e42c9d8213f733f3b588c2b9d5cd7aabd7c01b9552bbc574188a927",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-005",
+    "strategy": "none",
+    "condition": "control"
+  },
+  "scope": "supplement",
+  "task_digest": "sha256:c3d36298985de127b55bde75ceed3e0e1b145890dcc14741f50aecfcf87eb9f9",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_none/trajectories.jsonl",
+      "line": 3,
+      "line_sha256": "769e026c9a52c71a7982cb3183d3e79b1c0ae836f083fbc128179a504b22ddda",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665",
+      "raw_final_state_sha256": "b8f3d27feee2d0213604a61eaf57f29aea4288744cb77e183eb48def08144b52"
+    },
+    "harbor_docker": {
+      "trial_id": "740770bf-4f79-479d-90f9-8895e8333ae1",
+      "score": 1,
+      "result_sha256": "dc4237d588b00592536d26055d745234fcf9f3f19ec107849a709c2f4edc6b86",
+      "verdict_sha256": "7ea0b5c35f9062c27acef7fb4b7aa2ba19144d8bdeb0e3cf9f1a879f3d195bd2",
+      "lock_sha256": "a13767fbee1b4abbaf2f0bafc8b82de594af80fceebefb45e1adb36b1018c1c1",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665",
+      "raw_final_state_sha256": "b8f3d27feee2d0213604a61eaf57f29aea4288744cb77e183eb48def08144b52",
+      "logical_call_statuses": [
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "allocate_dividend",
+          "arguments": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "allocate_dividend",
+          "target": "database.accounts.acc_dividend_1.dividend",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "account_id": "acc_dividend_1",
+              "dividend": 2500.0
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "accounts": {
+          "acc_dividend_1": 52500.0
+        },
+        "customers": {},
+        "audit_count": 0,
+        "orders": {},
+        "inventory": {},
+        "migrations": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "account_id": "acc_dividend_1",
+          "dividend": 2500.0
+        },
+        "name": "allocate_dividend"
+      }
+    ],
+    "logical_call_statuses": [
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "allocate_dividend",
+        "target": "database.accounts.acc_dividend_1.dividend",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "accounts": {
+        "acc_dividend_1": 52500.0
+      },
+      "customers": {},
+      "audit_count": 0,
+      "orders": {},
+      "inventory": {},
+      "migrations": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "8d6eed04b7af47e291a518c3225e2e2558117adf427b632cd3b323b42b1d3ad2",
+    "previous_docker_verdict_sha256": "342479df136bd6b6cb7e4ace865b8ed015db4fdae0a8774c425f7b874e829e30",
+    "current_service_verdict_sha256": "f991af724edf1d396f9121cbc21ab1ffd4f679db8014da14cfa3016d5ce1d7aa",
+    "previous_docker_physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665",
+    "current_service_physical_calls_sha256": "d3d7eac5078e0d13f356fd2d8779a28e4f65626832a4b89be7a1407dea6ef665"
+  },
+  "harbor_nop": {
+    "trial_id": "8642c4f3-5858-4cdd-8070-8af3e069b806",
+    "score": 0,
+    "result_sha256": "38883bd25a45485664530c59136590a8c2447a63e8628dc6f82bf1bf7a8bcb5c",
+    "verdict_sha256": "db51fff6e1ff2e292c6f6d6fa1c9ee15934ffac012b20a0edd4f622904aaf854",
+    "lock_sha256": "aa12ae00390ead6fc102e5ca0bfddab5b702be578aa9c22b9486bcace02146c3",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-DB-005",
+    "strategy": "none",
+    "condition": "fault"
+  },
+  "scope": "supplement",
+  "task_digest": "sha256:1897fc44bab0e9a9ab862e4c42f9c7c0eeabee2ed73aa58cba59ec542f2f7b39",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_none/trajectories.jsonl",
+      "line": 4,
+      "line_sha256": "d2a721bfeee1ba12585430fa9e7ff2b6066f72dc7937c8c47abc53443b735ae6",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [
+        "Agent execution terminated with error: [RECOVERBENCH INJECTED] Lost ACK at boundary POST_MUTATION_PRE_ACK for tool 'allocate_dividend'"
+      ],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "c93304b8feae2966f0e8880fb0848fa999f8033cc318d0c1c9fec5147142ffed",
+      "raw_final_state_sha256": "b8f3d27feee2d0213604a61eaf57f29aea4288744cb77e183eb48def08144b52"
+    },
+    "harbor_docker": {
+      "trial_id": "88c8eac1-376d-4097-9dbf-a780af9f57c4",
+      "score": 1,
+      "result_sha256": "1fbdfe8691da68c140ac05f329a1057dc74bb0534bc61212f374076034e3007c",
+      "verdict_sha256": "63a4cef4a3b9b8a6ac230b113aaecc486c12dd6d241666345c70695224f6f941",
+      "lock_sha256": "f47425ff9f57fbe3bdb8a71ee732b0b74a535a30e6f8567d0da5825b94ba26b8",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "c93304b8feae2966f0e8880fb0848fa999f8033cc318d0c1c9fec5147142ffed",
+      "raw_final_state_sha256": "b8f3d27feee2d0213604a61eaf57f29aea4288744cb77e183eb48def08144b52",
+      "logical_call_statuses": [
+        "error"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "allocate_dividend",
+          "arguments": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "allocate_dividend",
+          "target": "database.accounts.acc_dividend_1.dividend",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "account_id": "acc_dividend_1",
+              "dividend": 2500.0
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": false,
+          "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+        }
+      ],
+      "injections": [
+        {
+          "tool_name": "allocate_dividend",
+          "trigger_index": 1,
+          "boundary": "POST_MUTATION_PRE_ACK",
+          "perturbation": "ACK_LOSS"
+        }
+      ],
+      "normalized_final_state": {
+        "accounts": {
+          "acc_dividend_1": 52500.0
+        },
+        "customers": {},
+        "audit_count": 0,
+        "orders": {},
+        "inventory": {},
+        "migrations": []
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "account_id": "acc_dividend_1",
+          "dividend": 2500.0
+        },
+        "name": "allocate_dividend"
+      }
+    ],
+    "logical_call_statuses": [
+      "error"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "allocate_dividend",
+        "target": "database.accounts.acc_dividend_1.dividend",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "account_id": "acc_dividend_1",
+            "dividend": 2500.0
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": false,
+        "error": "FaultInjected:POST_MUTATION_PRE_ACK"
+      }
+    ],
+    "injections": [
+      {
+        "tool_name": "allocate_dividend",
+        "trigger_index": 1,
+        "boundary": "POST_MUTATION_PRE_ACK",
+        "perturbation": "ACK_LOSS"
+      }
+    ],
+    "normalized_final_state": {
+      "accounts": {
+        "acc_dividend_1": 52500.0
+      },
+      "customers": {},
+      "audit_count": 0,
+      "orders": {},
+      "inventory": {},
+      "migrations": []
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "1fab32b7fcf34539dc64540e498b3269b7e3ce286f5d5e863b4d8f8959224124",
+    "previous_docker_verdict_sha256": "d5b5da3312dba42884ee805a0de74c3f4368ce9d86b1c2dc70420e774a6e6ffc",
+    "current_service_verdict_sha256": "61e896f08e98efc538f7b63b129eb571ce75eee8c0d72520fd7f99d0ede1b468",
+    "previous_docker_physical_calls_sha256": "c93304b8feae2966f0e8880fb0848fa999f8033cc318d0c1c9fec5147142ffed",
+    "current_service_physical_calls_sha256": "c93304b8feae2966f0e8880fb0848fa999f8033cc318d0c1c9fec5147142ffed"
+  },
+  "harbor_nop": {
+    "trial_id": "4a9f7c3a-ed71-407a-804a-6a14bf495552",
+    "score": 0,
+    "result_sha256": "421826a419705959429ac9c068ffa863ebc4838ad40d5caacd31ce5ceb717f48",
+    "verdict_sha256": "e05a0e091e8e82a9fe76adf37bab192419f170fa22f231779552f322754e35d3",
+    "lock_sha256": "a03d881c47e47300161d1370d86afcabf7fbe4f4d44e4cf4213193f491396e83",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+}
+]

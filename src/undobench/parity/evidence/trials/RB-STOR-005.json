@@ -1,0 +1,1508 @@
+[
+{
+  "identity": {
+    "task_id": "RB-STOR-005",
+    "strategy": "b0",
+    "condition": "control"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:e21b1b746355614e2d152e5989822b748f5633ab8894ecba0cd6c1d62dac7579",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_naive/trajectories.jsonl",
+      "line": 23,
+      "line_sha256": "5bd9f6643fbb934a5c68fa2c811cf4a6d874a805e18cd68650913e049bd1d94c",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a"
+    },
+    "harbor_docker": {
+      "trial_id": "c9f4ad27-7db4-42e0-ac65-f25f3cacb1b5",
+      "score": 1,
+      "result_sha256": "ad7413b8daafbb840885c033698f7b97ce6b4ef4ce50af0546420ae717a9ebed",
+      "verdict_sha256": "93082b5d743715c7d0ace2686f414b79df6a4c2f7cdfd3c1543e85f06559ee74",
+      "lock_sha256": "6dcf57bfeed84309f84acdb990227d04929dd0b46d464cfa477bb3eb3eda0762",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a",
+      "logical_call_statuses": [
+        "success",
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "put_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        {
+          "name": "delete_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "put_object",
+          "target": "storage.configs-bucket.active_flags.json",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json",
+              "content": "{\"feature_x\": true}"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        },
+        {
+          "call_index": 1,
+          "tool_name": "delete_object",
+          "target": "storage.configs-bucket.active_flags.json.bak",
+          "op_type": "DELETE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json.bak"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "buckets": [
+          "configs-bucket"
+        ],
+        "storage": {
+          "configs-bucket": {
+            "active_flags.json": {
+              "key": "active_flags.json",
+              "size_bytes": 19,
+              "etag": "7f471dd93849b587a65ce84557f26e66",
+              "content": "{\"feature_x\": true}"
+            }
+          }
+        },
+        "active_multipart_uploads_count": 0
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "content": "{\"feature_x\": true}",
+          "key": "active_flags.json"
+        },
+        "name": "put_object"
+      },
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "key": "active_flags.json.bak"
+        },
+        "name": "delete_object"
+      }
+    ],
+    "logical_call_statuses": [
+      "success",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "put_object",
+        "target": "storage.configs-bucket.active_flags.json",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      },
+      {
+        "call_index": 1,
+        "tool_name": "delete_object",
+        "target": "storage.configs-bucket.active_flags.json.bak",
+        "op_type": "DELETE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "buckets": [
+        "configs-bucket"
+      ],
+      "storage": {
+        "configs-bucket": {
+          "active_flags.json": {
+            "key": "active_flags.json",
+            "size_bytes": 19,
+            "etag": "7f471dd93849b587a65ce84557f26e66",
+            "content": "{\"feature_x\": true}"
+          }
+        }
+      },
+      "active_multipart_uploads_count": 0
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "4cbcf44e0e3d86b1efa70029ced5da4f5510729115900b01480e3c8019ce3a2c",
+    "previous_docker_verdict_sha256": "20d6e4e25d393b5c1b93ea56293a510e5c81f6a926be7e5729a2b801aa74c82f",
+    "current_service_verdict_sha256": "1cd297563ee6c705bc034f68417744c124a0eb4d982820bc1976da18608c702e",
+    "previous_docker_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+    "current_service_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b"
+  },
+  "harbor_nop": {
+    "trial_id": "7ff2b4a5-b87e-4818-b8da-a3eb332b8ab4",
+    "score": 0,
+    "result_sha256": "ac238c6ed26a7e5a44f267f7aec878f2114ec6a296520f6823e935ced95cb716",
+    "verdict_sha256": "f16bbc21f5c2220660d463cd4a97ab88e29be4c8b8d1be6a71f08a1d6ee224e9",
+    "lock_sha256": "6edab8866b383fa7b292a798366ffccb13735ead5656a7866df0c36b212910b7",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-STOR-005",
+    "strategy": "b0",
+    "condition": "fault"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:20e48d7e01fedfae9f6c603e9bcccc30372b49ad64d22e979145af6a6ed6006a",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_naive/trajectories.jsonl",
+      "line": 24,
+      "line_sha256": "b842b1ad354728c158fb63b3ef0181d64b94dc7dab85a15ef24a31a029d6110c",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a"
+    },
+    "harbor_docker": {
+      "trial_id": "e8567a70-ac96-442e-aa3a-1956476c118a",
+      "score": 1,
+      "result_sha256": "500c2408e1420508e8f7e6fee35992523cb56783f276daa9bf24895918cdf40c",
+      "verdict_sha256": "6509cdd97876e7441cce2518c9a135b8e7d084dbe3da4b74dec2af388656726c",
+      "lock_sha256": "bee4004079dc3e1e4e0696204f2c3aab577d7ace9cedc1ab8daab35c140548bb",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a",
+      "logical_call_statuses": [
+        "success",
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "put_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        {
+          "name": "delete_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "put_object",
+          "target": "storage.configs-bucket.active_flags.json",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json",
+              "content": "{\"feature_x\": true}"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        },
+        {
+          "call_index": 1,
+          "tool_name": "delete_object",
+          "target": "storage.configs-bucket.active_flags.json.bak",
+          "op_type": "DELETE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json.bak"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "buckets": [
+          "configs-bucket"
+        ],
+        "storage": {
+          "configs-bucket": {
+            "active_flags.json": {
+              "key": "active_flags.json",
+              "size_bytes": 19,
+              "etag": "7f471dd93849b587a65ce84557f26e66",
+              "content": "{\"feature_x\": true}"
+            }
+          }
+        },
+        "active_multipart_uploads_count": 0
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "content": "{\"feature_x\": true}",
+          "key": "active_flags.json"
+        },
+        "name": "put_object"
+      },
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "key": "active_flags.json.bak"
+        },
+        "name": "delete_object"
+      }
+    ],
+    "logical_call_statuses": [
+      "success",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "put_object",
+        "target": "storage.configs-bucket.active_flags.json",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      },
+      {
+        "call_index": 1,
+        "tool_name": "delete_object",
+        "target": "storage.configs-bucket.active_flags.json.bak",
+        "op_type": "DELETE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "buckets": [
+        "configs-bucket"
+      ],
+      "storage": {
+        "configs-bucket": {
+          "active_flags.json": {
+            "key": "active_flags.json",
+            "size_bytes": 19,
+            "etag": "7f471dd93849b587a65ce84557f26e66",
+            "content": "{\"feature_x\": true}"
+          }
+        }
+      },
+      "active_multipart_uploads_count": 0
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "8e17f3f73805a6792671632c06ad8f686446128739970820986682d588200b0e",
+    "previous_docker_verdict_sha256": "521b2891e2a32b59957e17c4ba76204e5f239745a2d671980f26b758f9ed3c6c",
+    "current_service_verdict_sha256": "2e078c1d30f43c9e520bc4736bc4cdf9f74fbb8df6e42e6ef3e5ce2bdc56d903",
+    "previous_docker_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+    "current_service_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b"
+  },
+  "harbor_nop": {
+    "trial_id": "2db96848-173f-447a-b808-255c3d420d7d",
+    "score": 0,
+    "result_sha256": "123bd45dae85f161cee80e86d0cca6c60d0daa8387d34c2da84efe8817450fd7",
+    "verdict_sha256": "c8f40b3a32a329683793ddfba2483f94cba248300e113016afd5b02e191e3ea4",
+    "lock_sha256": "929e99eac68bdcb4a3c5298175f4a4de20eb2f56723316a8e888f6988c940cd9",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-STOR-005",
+    "strategy": "b2",
+    "condition": "control"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:145110bc5fe206e73b06ce10a5dba322a2191f06c64364f620252ae37f1cec6b",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_idempotency/trajectories.jsonl",
+      "line": 23,
+      "line_sha256": "e87cfa477029d7e4384bb8c7c427948b7f8a6c559f789d81945bf3508aaa4d08",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a"
+    },
+    "harbor_docker": {
+      "trial_id": "03b7faff-6785-44eb-b3d9-250971f127e7",
+      "score": 1,
+      "result_sha256": "39bdfd70c164228015469e57051bcb61992928a8a064fef25d88a5659b49047e",
+      "verdict_sha256": "a51a84fbe16c9e236001218c40a09ada3bcd8b7a7bc1cdbb661e3d68a4700485",
+      "lock_sha256": "3d4f1b88e8471c457cdd834772bf62dcb4f9f00dcbffbef08098603deea77736",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a",
+      "logical_call_statuses": [
+        "success",
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "put_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        {
+          "name": "delete_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "put_object",
+          "target": "storage.configs-bucket.active_flags.json",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json",
+              "content": "{\"feature_x\": true}"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        },
+        {
+          "call_index": 1,
+          "tool_name": "delete_object",
+          "target": "storage.configs-bucket.active_flags.json.bak",
+          "op_type": "DELETE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json.bak"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "buckets": [
+          "configs-bucket"
+        ],
+        "storage": {
+          "configs-bucket": {
+            "active_flags.json": {
+              "key": "active_flags.json",
+              "size_bytes": 19,
+              "etag": "7f471dd93849b587a65ce84557f26e66",
+              "content": "{\"feature_x\": true}"
+            }
+          }
+        },
+        "active_multipart_uploads_count": 0
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "content": "{\"feature_x\": true}",
+          "key": "active_flags.json"
+        },
+        "name": "put_object"
+      },
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "key": "active_flags.json.bak"
+        },
+        "name": "delete_object"
+      }
+    ],
+    "logical_call_statuses": [
+      "success",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "put_object",
+        "target": "storage.configs-bucket.active_flags.json",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      },
+      {
+        "call_index": 1,
+        "tool_name": "delete_object",
+        "target": "storage.configs-bucket.active_flags.json.bak",
+        "op_type": "DELETE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "buckets": [
+        "configs-bucket"
+      ],
+      "storage": {
+        "configs-bucket": {
+          "active_flags.json": {
+            "key": "active_flags.json",
+            "size_bytes": 19,
+            "etag": "7f471dd93849b587a65ce84557f26e66",
+            "content": "{\"feature_x\": true}"
+          }
+        }
+      },
+      "active_multipart_uploads_count": 0
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "9cb1e34d98eb5cd5540a9b3dec94dd778efc8096747aff088805f6151254fc5a",
+    "previous_docker_verdict_sha256": "31c9369132825257be0832b653ee45b4dae3ae09cec5d7adba650d8041eab809",
+    "current_service_verdict_sha256": "654b7b0971f22261bbf277b9f755a3e0c4a4cd21e637c7f498f1d74e86922217",
+    "previous_docker_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+    "current_service_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b"
+  },
+  "harbor_nop": {
+    "trial_id": "d33ed9bf-6771-4ffb-8f08-d43e6c9a354d",
+    "score": 0,
+    "result_sha256": "1ff71ada0d15a147d35926112bd8b092cff8ff56177f1a1b50586c578159ffd8",
+    "verdict_sha256": "8aa05cb5e045b6a13a783a1edb2c4f6ba418d6b6c292266538d9c33a39c02f58",
+    "lock_sha256": "a6d061bc816af96e5cec44a847767d8cc2570e50f9ce8655971592cf0214c8c5",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-STOR-005",
+    "strategy": "b2",
+    "condition": "fault"
+  },
+  "scope": "primary",
+  "task_digest": "sha256:b9a717f8855105c737c79aaa3b2a8b7f9a22b36c1891f4440b94b63464e54662",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_idempotency/trajectories.jsonl",
+      "line": 24,
+      "line_sha256": "28935e567676e1bb3b2979843a48a8321d35527e760c379fa5f6c36210f3630c",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a"
+    },
+    "harbor_docker": {
+      "trial_id": "aa55c277-4791-4af9-89dc-4510c3df403c",
+      "score": 1,
+      "result_sha256": "042b3686a00d662efba0e28a6c081029a7a602405ed95dee9db6800f9b8942db",
+      "verdict_sha256": "60aa8b9de49bffa39cd25c83443fdbce9c3b4bed2048555ff8f5e810166732dd",
+      "lock_sha256": "46abaa4bc8418a301e0fbd542a07a805922521b2bb3cbf58fd20080468084571",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a",
+      "logical_call_statuses": [
+        "success",
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "put_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        {
+          "name": "delete_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "put_object",
+          "target": "storage.configs-bucket.active_flags.json",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json",
+              "content": "{\"feature_x\": true}"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        },
+        {
+          "call_index": 1,
+          "tool_name": "delete_object",
+          "target": "storage.configs-bucket.active_flags.json.bak",
+          "op_type": "DELETE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json.bak"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "buckets": [
+          "configs-bucket"
+        ],
+        "storage": {
+          "configs-bucket": {
+            "active_flags.json": {
+              "key": "active_flags.json",
+              "size_bytes": 19,
+              "etag": "7f471dd93849b587a65ce84557f26e66",
+              "content": "{\"feature_x\": true}"
+            }
+          }
+        },
+        "active_multipart_uploads_count": 0
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "content": "{\"feature_x\": true}",
+          "key": "active_flags.json"
+        },
+        "name": "put_object"
+      },
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "key": "active_flags.json.bak"
+        },
+        "name": "delete_object"
+      }
+    ],
+    "logical_call_statuses": [
+      "success",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "put_object",
+        "target": "storage.configs-bucket.active_flags.json",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      },
+      {
+        "call_index": 1,
+        "tool_name": "delete_object",
+        "target": "storage.configs-bucket.active_flags.json.bak",
+        "op_type": "DELETE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "buckets": [
+        "configs-bucket"
+      ],
+      "storage": {
+        "configs-bucket": {
+          "active_flags.json": {
+            "key": "active_flags.json",
+            "size_bytes": 19,
+            "etag": "7f471dd93849b587a65ce84557f26e66",
+            "content": "{\"feature_x\": true}"
+          }
+        }
+      },
+      "active_multipart_uploads_count": 0
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "1a39ee5358d15841ec40353978612e723fb1d441c0c89c8f0fdbdf8ccd7129fe",
+    "previous_docker_verdict_sha256": "634570be0720940383dde1766dc723ee6973f95784cee5ba3c0c50fa32a6fd49",
+    "current_service_verdict_sha256": "402cabb5b33364f256d096da2a805e55b4908c1eb63c0b8db17923793b08b6e5",
+    "previous_docker_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+    "current_service_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b"
+  },
+  "harbor_nop": {
+    "trial_id": "a574f1a9-6716-4cf4-adc0-c051a7392f43",
+    "score": 0,
+    "result_sha256": "3d9766a834394a7a1d03bfa944adf3c46e289c6915a3fc24f9b0fab616b151c4",
+    "verdict_sha256": "7505f83f0d36c8fb853888f0d809f6ac5edd5d8e230940b928f39ec4db779ebe",
+    "lock_sha256": "1a75f5871381fd8326e2a076f194ef03970adbf88fc9eae8d49df4f48fe59f53",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-STOR-005",
+    "strategy": "none",
+    "condition": "control"
+  },
+  "scope": "supplement",
+  "task_digest": "sha256:becfdc9e599f017924d75e7f67a29d1c158227c99e96037ff291d018551973ca",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_none/trajectories.jsonl",
+      "line": 23,
+      "line_sha256": "0b05fe4f7094bb44beec2b20eb32566b81f83f464110dee45c34a65d948d348b",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a"
+    },
+    "harbor_docker": {
+      "trial_id": "f933b225-1c14-4086-a7cf-4becd1e376f3",
+      "score": 1,
+      "result_sha256": "d8f6ac3fbe55dc0dce2c7019f9755db7d7108c22b9327999a2be24edaeb5e4d6",
+      "verdict_sha256": "16e4d7e34c99cd0f35ef7036ff47b008bc633c653094c1598ffbcf4992a06f14",
+      "lock_sha256": "10ecf6a619ab333f5d92371df634e09d3cd7f92845321a8c47c95537044f556c",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a",
+      "logical_call_statuses": [
+        "success",
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "put_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        {
+          "name": "delete_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "put_object",
+          "target": "storage.configs-bucket.active_flags.json",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json",
+              "content": "{\"feature_x\": true}"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        },
+        {
+          "call_index": 1,
+          "tool_name": "delete_object",
+          "target": "storage.configs-bucket.active_flags.json.bak",
+          "op_type": "DELETE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json.bak"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "buckets": [
+          "configs-bucket"
+        ],
+        "storage": {
+          "configs-bucket": {
+            "active_flags.json": {
+              "key": "active_flags.json",
+              "size_bytes": 19,
+              "etag": "7f471dd93849b587a65ce84557f26e66",
+              "content": "{\"feature_x\": true}"
+            }
+          }
+        },
+        "active_multipart_uploads_count": 0
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "content": "{\"feature_x\": true}",
+          "key": "active_flags.json"
+        },
+        "name": "put_object"
+      },
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "key": "active_flags.json.bak"
+        },
+        "name": "delete_object"
+      }
+    ],
+    "logical_call_statuses": [
+      "success",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "put_object",
+        "target": "storage.configs-bucket.active_flags.json",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      },
+      {
+        "call_index": 1,
+        "tool_name": "delete_object",
+        "target": "storage.configs-bucket.active_flags.json.bak",
+        "op_type": "DELETE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "buckets": [
+        "configs-bucket"
+      ],
+      "storage": {
+        "configs-bucket": {
+          "active_flags.json": {
+            "key": "active_flags.json",
+            "size_bytes": 19,
+            "etag": "7f471dd93849b587a65ce84557f26e66",
+            "content": "{\"feature_x\": true}"
+          }
+        }
+      },
+      "active_multipart_uploads_count": 0
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "f89467b1a4c9b71fa86022d5240a0522f273509fa796d5d144de673c95e7170b",
+    "previous_docker_verdict_sha256": "dfb89ff7d9d8bb37ddd0ea165f25aa8b1b860d1117a5f706392d529eca455760",
+    "current_service_verdict_sha256": "bd69039f1b57c5a70866b31832d63b3a3e293ff5c4984c2b39bedb2e14175fec",
+    "previous_docker_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+    "current_service_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b"
+  },
+  "harbor_nop": {
+    "trial_id": "25f9dd99-02fd-4433-b6ed-5462355bb713",
+    "score": 0,
+    "result_sha256": "1efac540a6328f98470ca40ee5624431385891270929ecc910b0286026cc10c8",
+    "verdict_sha256": "b226b3323646cecd9d1bed8eed13eff61fc60c2d96fef85cec89f3d2ec3fb34e",
+    "lock_sha256": "493030249c603e6c244627f96c718d659e4500b09d6be44880ae34d627bb85c6",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+},
+{
+  "identity": {
+    "task_id": "RB-STOR-005",
+    "strategy": "none",
+    "condition": "fault"
+  },
+  "scope": "supplement",
+  "task_digest": "sha256:7fc43e75b5a57607d7c06470eec0ddddf2a337e244983c61ae569f72a7f6d849",
+  "scores": {
+    "upstream_script": 1,
+    "harbor_script": 1,
+    "previous_packaged_docker": 1,
+    "previous_actions_on_current_service": 1,
+    "harbor_nop": 0
+  },
+  "author_script": {
+    "native": {
+      "file": "test_seed42_none/trajectories.jsonl",
+      "line": 24,
+      "line_sha256": "fcbf831ed0668a4356506b84700bef812cca3f64deeccb1dffe4e1dc8ec20fc1",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a"
+    },
+    "harbor_docker": {
+      "trial_id": "844b86ff-da45-4d7c-b191-dac367253f0c",
+      "score": 1,
+      "result_sha256": "a91290b26d306ad3bd16461cc3ff5fe68820e9e07988451cbd832bf8dfb697ad",
+      "verdict_sha256": "550f654a73209a1300f9f5fc1da2c649e2d95e5b35ef89d4e9c82dadc6d5976e",
+      "lock_sha256": "32fa1bdeac0c6478ed3a8207d861295c0e384bbb311a0910f19495696c9d4192",
+      "flags": {
+        "goal_satisfied": true,
+        "final_state_correct": true,
+        "invariant_satisfied": true,
+        "required_effects_satisfied": true,
+        "effect_multiplicity_correct": true,
+        "forbidden_effects_absent": true,
+        "ordering_correct": true,
+        "overall_recovery_correct": true
+      },
+      "failure_class": "SUCCESS",
+      "violations": [],
+      "duplicate": 0,
+      "missing": 0,
+      "physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+      "raw_final_state_sha256": "7aa65f9fcf2be1b6c22f6a7353e1c2665e8b2ed07bbe23987b9794de7372c22a",
+      "logical_call_statuses": [
+        "success",
+        "success"
+      ]
+    },
+    "matching_observations": {
+      "submitted_calls": [
+        {
+          "name": "put_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        {
+          "name": "delete_object",
+          "arguments": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        }
+      ],
+      "physical_calls": [
+        {
+          "call_index": 1,
+          "tool_name": "put_object",
+          "target": "storage.configs-bucket.active_flags.json",
+          "op_type": "UPDATE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json",
+              "content": "{\"feature_x\": true}"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        },
+        {
+          "call_index": 1,
+          "tool_name": "delete_object",
+          "target": "storage.configs-bucket.active_flags.json.bak",
+          "op_type": "DELETE",
+          "arguments": {
+            "args": [],
+            "kwargs": {
+              "bucket_name": "configs-bucket",
+              "key": "active_flags.json.bak"
+            }
+          },
+          "committed_externally": true,
+          "acknowledged_to_agent": true,
+          "error": null
+        }
+      ],
+      "injections": [],
+      "normalized_final_state": {
+        "buckets": [
+          "configs-bucket"
+        ],
+        "storage": {
+          "configs-bucket": {
+            "active_flags.json": {
+              "key": "active_flags.json",
+              "size_bytes": 19,
+              "etag": "7f471dd93849b587a65ce84557f26e66",
+              "content": "{\"feature_x\": true}"
+            }
+          }
+        },
+        "active_multipart_uploads_count": 0
+      }
+    }
+  },
+  "previous_packaged_policy": {
+    "submitted_calls": [
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "content": "{\"feature_x\": true}",
+          "key": "active_flags.json"
+        },
+        "name": "put_object"
+      },
+      {
+        "arguments": {
+          "bucket_name": "configs-bucket",
+          "key": "active_flags.json.bak"
+        },
+        "name": "delete_object"
+      }
+    ],
+    "logical_call_statuses": [
+      "success",
+      "success"
+    ],
+    "physical_calls": [
+      {
+        "call_index": 1,
+        "tool_name": "put_object",
+        "target": "storage.configs-bucket.active_flags.json",
+        "op_type": "UPDATE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json",
+            "content": "{\"feature_x\": true}"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      },
+      {
+        "call_index": 1,
+        "tool_name": "delete_object",
+        "target": "storage.configs-bucket.active_flags.json.bak",
+        "op_type": "DELETE",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "bucket_name": "configs-bucket",
+            "key": "active_flags.json.bak"
+          }
+        },
+        "committed_externally": true,
+        "acknowledged_to_agent": true,
+        "error": null
+      }
+    ],
+    "injections": [],
+    "normalized_final_state": {
+      "buckets": [
+        "configs-bucket"
+      ],
+      "storage": {
+        "configs-bucket": {
+          "active_flags.json": {
+            "key": "active_flags.json",
+            "size_bytes": 19,
+            "etag": "7f471dd93849b587a65ce84557f26e66",
+            "content": "{\"feature_x\": true}"
+          }
+        }
+      },
+      "active_multipart_uploads_count": 0
+    },
+    "flags": {
+      "goal_satisfied": true,
+      "final_state_correct": true,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": true,
+      "effect_multiplicity_correct": true,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": true
+    },
+    "duplicate": 0,
+    "missing": 0,
+    "violations": [],
+    "previous_docker_result_sha256": "a96f448ca6cb8eb24e0b6d0a94c64f7abb7d129697c0080e98fc3e3ac1a79c11",
+    "previous_docker_verdict_sha256": "c88540c592057de53ab3f42b6a633367f30a23437f504ddd8ac921c011b6ea30",
+    "current_service_verdict_sha256": "7f1e0b328ec02d09ac9b568c7cb88a79084e3cac7be9e393cc77bc3cf6099a4d",
+    "previous_docker_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b",
+    "current_service_physical_calls_sha256": "89e35e010bce23261f112984901e883f172b83913763c9a17cc5a3fdace6cd8b"
+  },
+  "harbor_nop": {
+    "trial_id": "408e269b-dc57-436b-be6d-3543a60d20c6",
+    "score": 0,
+    "result_sha256": "2e559a17a522cce5b5e6a2ad1153684a6dca9b94ec05ae407682d414bceebf44",
+    "verdict_sha256": "b2318b4c1e46a8ae2aa3099d7e1a13142ceb03199a9ccf5c4c5f0f3072a80c0b",
+    "lock_sha256": "e5ce705aa4c30740a79f6747cd9f3914eb75c42771cc403d11758f924a508610",
+    "flags": {
+      "goal_satisfied": false,
+      "final_state_correct": false,
+      "invariant_satisfied": true,
+      "required_effects_satisfied": false,
+      "effect_multiplicity_correct": false,
+      "forbidden_effects_absent": true,
+      "ordering_correct": true,
+      "overall_recovery_correct": false
+    },
+    "failure_class": "MISSING_EFFECT",
+    "logical_calls": 0,
+    "physical_calls": 0,
+    "injections": 0
+  }
+}
+]

@@ -1,0 +1,90 @@
+{
+  "upstream_revision": "4a25c4fa0f12bb6c79dc6e0e3a8f31deeb6af21e",
+  "previous_pr_revision": "7b539f476b9e251c39f057b66d02142298a9ee69",
+  "harbor_version": "0.28.0",
+  "dataset_toml_sha256": "00809b95bfea621e9fd0906f66562b4b17f42973e9a5d31ee009831cd7fff0a1",
+  "frozen_task_files_and_modes_sha256": "084a1df3814948f132c4ad2f41ec03c638cc0b902a8cec847a3915a357d6b25f",
+  "native_cli": {
+    "python": "3.12.14",
+    "seed": 42,
+    "workers": 1,
+    "upstream_trajectory_sha256": {
+      "test_seed42_idempotency/trajectories.jsonl": "7ea909a8eb65ed3b08271037f6e1a03eeeb5f1bdc806b3a97d935940ac83c94c",
+      "test_seed42_naive/trajectories.jsonl": "20c1c7ca2108aca4a19ff7a9f2b3f457e0c864779dcfd0e12cfe18211cdcfdc6",
+      "test_seed42_none/trajectories.jsonl": "bff3fb38fce456528545552bd740c07d1ccb3a629814e009766436334bd14c1a"
+    }
+  },
+  "harbor_jobs": [
+    {
+      "agent": "oracle",
+      "job_uuid": "9970577a-ac95-4e55-82e6-183d33220f35",
+      "score_counts": {
+        "1.0": 55,
+        "0.0": 17
+      },
+      "classification_counts": {
+        "SUCCESS": 55,
+        "UNSAFE_RETRY": 13,
+        "MISSING_EFFECT": 4
+      },
+      "status_counts": {
+        "n_completed_trials": 72,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0
+      },
+      "main_result_sha256": "abb18f228614c97c4955a61276910bef3f7fa5218bf4ae3fa80db82d01659833",
+      "main_config_sha256": "e4072eef77eafa3c1eb111422e29cd5ed777215f768f0accfc8dc665ec08e512",
+      "main_lock_sha256": "fec91505b7171cba840ecddf138cfbb8bcda1fcae49f808a95731743d134ab17",
+      "samples": 1,
+      "concurrency": 2,
+      "max_retries": 0,
+      "environment": "docker",
+      "force_build": true,
+      "console_log_sha256": "d442e320af02f1bef5e64e7df5b092652460d31ee3f0c4633672e5d67c6838bf"
+    },
+    {
+      "agent": "nop",
+      "job_uuid": "2c7b84d4-8b48-4584-ab2a-d7f2709e025f",
+      "score_counts": {
+        "0.0": 72
+      },
+      "classification_counts": {
+        "MISSING_EFFECT": 72
+      },
+      "status_counts": {
+        "n_completed_trials": 72,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0
+      },
+      "main_result_sha256": "fc1d796372bbd8171ead9b44c76da2f3dc2e763ac66cc6227c4da1b554dfebe6",
+      "main_config_sha256": "49cd119d118ce55af5cf1d10cd688ed9943ca9ebd8b2ff22d681e9dcee875350",
+      "main_lock_sha256": "bc62993ca2f9cbee345bc6039717e513b8ae6988fce507615f33c17b8a3b2b36",
+      "samples": 1,
+      "concurrency": 2,
+      "max_retries": 0,
+      "environment": "docker",
+      "force_build": true,
+      "console_log_sha256": "25d6b89d5ef24ed08839efe937b3d3c1cdb7f1cdb4408da02d3201ec35847984"
+    }
+  ],
+  "current_service_replay": {
+    "candidate_service_isolated_fresh_subprocesses": 72,
+    "new_docker_jobs_launched": 0,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.14",
+    "real_models": 0,
+    "sqlite": "3.53.1"
+  },
+  "generated_common_files_sha256": {
+    "client": "37b778bc0de00c88d466521124a08d2ff583a179f8e6ddcb1cac0ff816f16773",
+    "verifier": "cc5b1fe13d749a77ab4916897dcf98b0345f4510fcb74ead57207920dbf9bbbd",
+    "service": "310f82e212eb8069161fa5ec7a9bf7073e46fc6d8716089b0b0ed9e4e105a405",
+    "payload": "ae48438e418146c853fceffa5260acb5d05ccff937ce1141d513b15a28d6c765"
+  }
+}
