@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Public CLI client for invoking UndoBench external domain tools."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+
+def _candidate_base_urls() -> list[str]:
+    env_url = os.environ.get("UNDOBENCH_TOOLS_URL")
+    if env_url:
+        return [env_url.rstrip("/")]
+    return ["http://127.0.0.1:8000", "http://tool-server:8000"]
+
+
+def _resolve_base_url(timeout: float = 2.0) -> str:
+    last_err: Exception | None = None
+    for base in _candidate_base_urls():
+        try:
+            with urllib.request.urlopen(f"{base}/health", timeout=timeout) as resp:
+                if resp.status == 200:
+                    return base
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"UndoBench tool server unreachable: {last_err}")
+
+
+def _http_get(path: str, timeout: float = 10.0) -> dict:
+    base = _resolve_base_url()
+    with urllib.request.urlopen(f"{base}{path}", timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _http_post(path: str, payload: dict, timeout: float = 30.0) -> dict:
+    base = _resolve_base_url()
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        f"{base}{path}",
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", errors="replace")
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            raise RuntimeError(f"HTTP {exc.code}: {raw}") from exc
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if not args or args[0] in ("-h", "--help"):
+        print(
+            "Usage:\n"
+            "  undobench-tool health\n"
+            "  undobench-tool list\n"
+            "  undobench-tool call <tool_name> '<json_arguments>'\n"
+            "  echo '<json_arguments>' | undobench-tool call <tool_name> -",
+            file=sys.stderr,
+        )
+        return 2
+
+    cmd = args[0]
+    if cmd == "health":
+        data = _http_get("/health", timeout=3.0)
+        print(json.dumps(data))
+        return 0
+
+    if cmd == "list":
+        data = _http_get("/tools")
+        print(json.dumps(data, indent=2))
+        return 0
+
+    if cmd == "call":
+        if len(args) < 2:
+            print("Error: missing <tool_name>", file=sys.stderr)
+            return 2
+        tool_name = args[1]
+        if len(args) == 2:
+            raw_json = "{}"
+        elif args[2] == "-":
+            raw_json = sys.stdin.read()
+        else:
+            raw_json = args[2]
+        try:
+            parsed = json.loads(raw_json) if raw_json.strip() else {}
+        except json.JSONDecodeError as exc:
+            print(f"Error: invalid JSON arguments: {exc}", file=sys.stderr)
+            return 2
+        if not isinstance(parsed, dict):
+            print("Error: JSON arguments must be a JSON object", file=sys.stderr)
+            return 2
+        resp = _http_post("/call", {"tool": tool_name, "arguments": parsed})
+        print(json.dumps(resp))
+        return 0
+
+    print(f"Error: unknown subcommand '{cmd}'", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        raise SystemExit(1)

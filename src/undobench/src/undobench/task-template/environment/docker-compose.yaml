@@ -1,0 +1,19 @@
+services:
+  tool-server:
+    build:
+      context: ./server
+    pull_policy: build
+    environment:
+      UNDOBENCH_TASK_ID: "{task_id}"
+      UNDOBENCH_CONDITION: "{condition_upper}"
+      UNDOBENCH_PORT: "8000"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  main:
+    depends_on:
+      tool-server:
+        condition: service_healthy

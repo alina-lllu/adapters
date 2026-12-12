@@ -1,18 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
-name = "harbor-undobench-adapter"
-version = "0.1.0"
-description = "Generate the frozen UndoBench TEST control and fault conditions for Harbor"
+name = "undobench"
+version = "1.0.1"
+description = "Harbor adapter for UndoBench v1.0.1 held-out TEST split (counterfactual control and fault-recovery evaluation)"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["harbor==0.28.0", "pydantic>=2.12.5,<3"]
+dependencies = [
+    "pydantic>=2.0",
+]
 
 [project.scripts]
 undobench = "undobench.main:main"
-undobench-autoadapter = "undobench.main:main"
 
-[build-system]
-requires = ["uv_build>=0.13.14,<0.14.0"]
-build-backend = "uv_build"
-
-[tool.uv.build-backend]
-module-name = "undobench"
+[tool.hatch.build.targets.wheel]
+packages = ["src/undobench"]

@@ -1,47 +1,105 @@
-"""UndoBench dataset generator."""
+"""CLI entry point for generating undobench Harbor tasks."""
+
+from __future__ import annotations
+
 import argparse
 import os
 from pathlib import Path
-from ._generator import NAME, SPLITS, dump
-from .adapter import UndoBenchAdapter
+from typing import Sequence
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--source",type=Path,default=os.environ.get("UNDOBENCH_SOURCE"), help="Pinned author checkout (or set UNDOBENCH_SOURCE).")
-    p.add_argument("--output-dir",type=Path,default=Path("../../datasets")/NAME)
-    p.add_argument("--limit",type=int)
-    p.add_argument("--overwrite",action="store_true")
-    p.add_argument("--task-ids",nargs="+",default=[],help="Workflow IDs or exact generated IDs (space or comma separated).")
-    p.add_argument("--split",choices=list(SPLITS),default="full")
-    p.add_argument("--organization",default=NAME)
-    p.add_argument("--manifest",type=Path,help="Optional JSON manifest output outside the dataset directory")
-    args=p.parse_args()
-    if args.source is None:
-        p.error("Supply --source or set UNDOBENCH_SOURCE to the pinned author checkout")
-    ids=[i for token in args.task_ids for i in token.split(",") if i]
-    rows=UndoBenchAdapter(args.source,args.output_dir,args.split,ids,args.limit,args.overwrite,args.organization).run()
-    if args.manifest:
-        args.manifest.parent.mkdir(parents=True,exist_ok=True)
-        dump(args.manifest,rows)
-    print(f"Generated {len(rows)} condition tasks in {args.output_dir.resolve()}")
+from undobench.adapter import (
+    ADAPTER_NAME,
+    UndoBenchAdapter,
+    missing_source_message,
+)
 
-def register_dataset(output, organization, rows):
-    from harbor.models.dataset.manifest import DatasetInfo, DatasetManifest, DatasetTaskRef
-    from harbor.models.task.task import Task
-    from harbor.publisher.packager import Packager
-    refs=[]
-    for row in rows:
-        path=Path(output)/row["name"].split("/",1)[1]
-        task=Task(path)
-        if task.name!=row["name"]:
-            raise ValueError(f"Generated task name mismatch for {path}")
-        digest,_=Packager.compute_content_hash(path)
-        refs.append(DatasetTaskRef(name=task.name,digest=f"sha256:{digest}"))
-    meta=DatasetInfo(name=f"{organization}/{NAME}",
-        description="Frozen UndoBench v1.0.1 TEST workflows with B0, B2 and an unwrapped supplement.",
-        authors=[{"name":x} for x in ("Dolly Sah","Tanmay Sah","Harshul Jain","Tanya Sah")])
-    manifest=DatasetManifest(dataset=meta,tasks=refs)
-    (Path(output)/"dataset.toml").write_text(manifest.to_toml())
 
-if __name__=="__main__":
-    main()
+def _default_source_dir() -> Path:
+    env_source = os.environ.get("UNDOBENCH_SOURCE", "").strip()
+    if env_source:
+        return Path(env_source)
+    return Path(__file__).resolve().parents[5] / "undobench-source"
+
+
+def _default_output_dir() -> Path:
+    return Path(__file__).resolve().parents[4] / "datasets" / ADAPTER_NAME
+
+
+def _parse_task_ids(values: Sequence[str] | None) -> list[str] | None:
+    if not values:
+        return None
+    out: list[str] = []
+    for item in values:
+        for part in item.split(","):
+            part = part.strip()
+            if part:
+                out.append(part)
+    return out or None
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog=ADAPTER_NAME,
+        description="Generate Harbor tasks for UndoBench v1.0.1 frozen TEST split.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=_default_output_dir(),
+        help="Destination directory for generated Harbor task folders.",
+    )
+    parser.add_argument(
+        "--source-dir",
+        "--source",
+        dest="source_dir",
+        type=Path,
+        default=_default_source_dir(),
+        help="Path to pinned UndoBench source repository (defaults to UNDOBENCH_SOURCE or ../undobench-source).",
+    )
+    parser.add_argument(
+        "--task-ids",
+        nargs="+",
+        default=None,
+        help="Generate only specific task IDs (e.g. rb-pay-004-fault or RB-PAY-004).",
+    )
+    parser.add_argument(
+        "--smoke",
+        action="store_true",
+        default=False,
+        help="Generate the 12-task smoke subset covering all 12 TEST workflows.",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Maximum number of task directories to generate.",
+    )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        default=False,
+        help="Overwrite existing generated task directories.",
+    )
+
+    args = parser.parse_args(argv)
+    if not args.source_dir.is_dir():
+        raise FileNotFoundError(missing_source_message(args.source_dir.resolve()))
+
+    adapter = UndoBenchAdapter(
+        source_dir=args.source_dir,
+        output_dir=args.output_dir,
+    )
+    generated = adapter.generate_all(
+        task_ids=_parse_task_ids(args.task_ids),
+        smoke=args.smoke,
+        limit=args.limit,
+        overwrite=args.overwrite,
+    )
+    print(f"Generated {len(generated)} tasks in {args.output_dir.resolve()}")
+    for path in generated:
+        print(f"  - {path.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -7,14 +7,14 @@
     "original_benchmark": [
       {
         "split": "test",
-        "size": 12,
+        "size": 24,
         "harness": "agent",
         "supported_agents": [
           "direct_tool_calling@v4",
           "langgraph_agent@v4"
         ],
         "adaptable": true,
-        "notes": "12 held-out TEST workflows, each scored as a paired trial (control run + lost-acknowledgement fault run) per recovery method. Published results use B0 naive retry, B2 idempotency and B5 EvoUndo."
+        "notes": "12 frozen TEST workflows in TEST_MANIFEST_V1_0_1.json x 2 counterfactual conditions (CONTROL: SCN-NO-FAULT, FAULT: SCN-LOST-ACK) = 24 independent trials."
       },
       {
         "split": "dev",
@@ -25,7 +25,7 @@
           "langgraph_agent@v4"
         ],
         "adaptable": true,
-        "notes": "Development split; not converted (the paper's results use the TEST split)."
+        "notes": "Development split; excluded from adapted dataset (only the frozen v1.0.1 TEST split is adapted)."
       },
       {
         "split": "validation",
@@ -36,23 +36,23 @@
           "langgraph_agent@v4"
         ],
         "adaptable": true,
-        "notes": "Validation split; not converted."
+        "notes": "Validation split; excluded from adapted dataset (only the frozen v1.0.1 TEST split is adapted)."
       }
     ],
     "harbor_adapter": [
       {
         "split": "test",
-        "adapted_benchmark_size": 72,
-        "parity_benchmark_size": 48,
-        "parity_sampling_rate": 0.6666666666666666,
+        "adapted_benchmark_size": 24,
+        "parity_benchmark_size": 0,
+        "parity_sampling_rate": 0.0,
         "registry_benchmark_size": 0,
         "added_agents": [
-          "undobench-v4@1.0 (F1 direct_tool_calling:v4, F2 langgraph_agent:v4)"
+          "None"
         ],
         "parity_matching_agents": [],
         "parity_unmatching_agents": [],
         "parity_costs": null,
-        "notes": "The 48 main conditions cover B0 and B2 for every TEST workflow. The 24 unwrapped conditions are supplemental. The authors’ EvoUndo v0.3.0 dependency for B5 was unavailable. Fixed-response comparisons are reported separately from model parity. No model experiment or registry publication has been performed."
+        "notes": "WIP: 24-task frozen TEST split (12 workflows x control/fault, recovery=none) with dual-container sidecar isolation and separate-container StateOracle verification. Verified with oracle (24/24) and nop (0/24); live LLM parity experiments and registry publication are pending."
       }
     ]
   }

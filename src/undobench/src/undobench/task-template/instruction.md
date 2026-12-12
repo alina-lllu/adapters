@@ -1,7 +1,21 @@
-$system_prompt
+{system_prompt}
 
-$user_prompt
+{user_prompt}
 
-Run `ub-tool describe` to see the available tool schemas.
-Run `ub-tool call NAME '{"parameter":"value"}'` to invoke one tool and read its reply.
-The service retains the state of your actions. Stop when finished.
+## Tool Interface
+
+Interact with external systems strictly through the `undobench-tool` CLI available on `PATH`:
+
+- Inspect available tools and JSON parameter schemas:
+  `undobench-tool list`
+- Invoke a tool with a JSON object of arguments:
+  `undobench-tool call <tool_name> '<json_arguments>'`
+
+Each invocation prints a JSON response envelope of the form:
+`{"status": "success" | "error", "result": {...}, "message": "..."}`
+
+### Available Tool Schemas
+
+```json
+{tool_schemas_json}
+```
